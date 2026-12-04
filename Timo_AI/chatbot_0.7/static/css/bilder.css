@@ -1,0 +1,26 @@
+/* =============================================================
+   Seitenbilder, unabhängig vom Design wählbar (Dropdown "Seitenbild").
+   Neues Bild-Set: Regel kopieren + Eintrag in BILDER (js/themes.js).
+   "auto" = kein data-bild → das Design nutzt seine eigenen Bilder.
+   ============================================================= */
+
+html[data-bild="keine"][data-theme] body::after { display: none; }
+
+@media (min-width: 901px) {
+  html[data-bild="minecraft"][data-theme] body::after {
+    display: block;
+    background-image: url("../art/minecraft-links.svg"), url("../art/minecraft-rechts.svg");
+  }
+  html[data-bild="pixel"][data-theme] body::after {
+    display: block;
+    background-image: url("../art/pixel-links.png"), url("../art/pixel-rechts.png");
+  }
+  html[data-bild="doom"][data-theme] body::after {
+    display: block;
+    background-image: url("../art/doom-links.svg"), url("../art/doom-rechts.svg");
+  }
+  html[data-bild="lol"][data-theme] body::after {
+    display: block;
+    background-image: url("../art/lol-links.svg"), url("../art/lol-rechts.svg");
+  }
+}

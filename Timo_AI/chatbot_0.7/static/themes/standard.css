@@ -1,0 +1,63 @@
+/* =============================================================
+   Design: Standard (hell, bei Systemeinstellung dunkel auch dunkel)
+   ============================================================= */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #18202e;
+  --muted: #5f6b7d;
+  --line: #dde2ea;
+  --accent: #2b55c8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6ecfb;
+  --danger: #b42318;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1219;
+    --surface: #151b26;
+    --ink: #e8ecf3;
+    --muted: #93a0b4;
+    --line: #263043;
+    --accent: #7096f7;
+    --accent-ink: #0a1020;
+    --accent-soft: #1d2a4b;
+    --danger: #f97066;
+  }
+}
+
+/* Farbvarianten (Dropdown "Farbe"): färben die ganze Seite ein
+   (Hintergrund, Flächen, Linien, Text und Akzent). Blau ist oben als Standard definiert. */
+
+html[data-farbe="gruen"][data-theme] {
+  --bg: #f1f7f3; --surface: #ffffff; --ink: #14231b; --muted: #5b6f63; --line: #d6e4db;
+  --accent: #1f7a4d; --accent-ink: #ffffff; --accent-soft: #e0f3e9;
+}
+html[data-farbe="rot"][data-theme] {
+  --bg: #faf3f3; --surface: #ffffff; --ink: #2a1414; --muted: #7a5f5f; --line: #ecd9d9;
+  --accent: #c62a2a; --accent-ink: #ffffff; --accent-soft: #fbe6e6;
+}
+html[data-farbe="violett"][data-theme] {
+  --bg: #f6f3fb; --surface: #ffffff; --ink: #1f1630; --muted: #6a5f80; --line: #e2daf0;
+  --accent: #7a3fd1; --accent-ink: #ffffff; --accent-soft: #efe7fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-farbe="gruen"][data-theme] {
+    --bg: #0b1410; --surface: #121c17; --ink: #e6f0ea; --muted: #8fa89a; --line: #223329;
+    --accent: #4fcf93; --accent-ink: #06150e; --accent-soft: #12301f;
+  }
+  html[data-farbe="rot"][data-theme] {
+    --bg: #150c0c; --surface: #1e1313; --ink: #f3e7e7; --muted: #b09494; --line: #3a2323;
+    --accent: #f87171; --accent-ink: #1a0606; --accent-soft: #3a1515;
+  }
+  html[data-farbe="violett"][data-theme] {
+    --bg: #0f0b17; --surface: #171221; --ink: #ece6f6; --muted: #a094ba; --line: #2e2543;
+    --accent: #b794f6; --accent-ink: #12081f; --accent-soft: #2b1d4a;
+  }
+}

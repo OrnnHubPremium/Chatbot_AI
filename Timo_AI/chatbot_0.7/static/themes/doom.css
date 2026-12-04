@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Teko:wght@500;700&display=swap");
+
+/* =============================================================
+   Design: Doom (Schwarz, Blutrot, Feuer, Rost-Metall)
+   ============================================================= */
+
+html[data-theme="doom"] {
+  --bg: #0a0504;
+  --surface: #14100e;
+  --ink: #eadcc6;
+  --muted: #a08e7a;
+  --line: #5a1a0e;
+  --accent: #d4180a;
+  --accent-ink: #fff0d6;
+  --accent-soft: #3a120c;
+  --danger: #ff5a3c;
+  --sans: "Teko", Impact, "Arial Narrow", sans-serif;
+  --serif: "Teko", Impact, "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+
+html[data-theme="doom"] body {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  background: radial-gradient(ellipse at 50% 125%, #9a1c05 0, #3a0c04 38%, #0a0504 72%) fixed;
+}
+
+html[data-theme="doom"] ::selection { background: #d4180a; color: #fff0d6; }
+
+html[data-theme="doom"] .app {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 7px),
+    linear-gradient(#1a1311, #0f0a08);
+  border: 2px solid #5a1a0e;
+  border-radius: 0;
+  box-shadow: 0 0 50px rgba(176, 13, 13, 0.4), inset 0 0 70px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="doom"] header {
+  background: linear-gradient(#2a1511, #150d0b);
+  border-bottom: 2px solid #5a1a0e;
+}
+
+html[data-theme="doom"] header h1,
+html[data-theme="doom"] #leer h2 {
+  font: 700 2rem/1 var(--serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(#ffd24a, #ff6a00 55%, #c40e00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 0 #000);
+}
+
+html[data-theme="doom"] #leer h2 { font-size: 2.4rem; line-height: 1.05; margin-bottom: 10px; }
+html[data-theme="doom"] header p { font-size: 1.05rem; letter-spacing: 0.1em; }
+
+html[data-theme="doom"] #chat { scrollbar-color: #7a1f10 #0a0504; }
+
+html[data-theme="doom"] .user .msg {
+  padding: 6px 16px 4px;
+  font-size: 1.4rem;
+  color: #ffe9c7;
+  background: linear-gradient(#a50f06, #6a0a04);
+  border: 1px solid #ff4a1a;
+  border-radius: 2px;
+  box-shadow: 0 0 12px rgba(176, 13, 13, 0.45), inset 0 1px 0 rgba(255, 122, 77, 0.4);
+}
+
+html[data-theme="doom"] .bot .msg {
+  padding: 8px 14px 6px;
+  max-width: 64ch;
+  font: 500 1.4rem/1.2 var(--serif);
+  color: #eadcc6;
+  background: #1d1512;
+  border-left: 4px solid #d4180a;
+  border-radius: 0;
+}
+
+html[data-theme="doom"] .bot .msg.fehler { font: 500 1.3rem/1.2 var(--sans); color: #ff5a3c; }
+
+html[data-theme="doom"] .avatar {
+  width: 32px;
+  height: 32px;
+  margin-top: 0;
+  color: #ff6a00;
+  font: 700 1.3rem/1 var(--serif);
+  text-shadow: 0 0 8px #ff6a00;
+  background: #2a1511;
+  border: 1px solid #7a1f10;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(176, 13, 13, 0.4);
+}
+
+html[data-theme="doom"] .tippt i {
+  border-radius: 0;
+  background: #ff4a1a;
+  box-shadow: 0 0 8px #ff4a1a;
+}
+
+html[data-theme="doom"] .vorschlaege button {
+  padding: 8px 16px 6px;
+  font: 500 1.35rem/1.15 var(--serif);
+  color: #eadcc6;
+  background: #1d1512;
+  border: 1px solid #4a1c12;
+  border-left: 4px solid #d4180a;
+  border-radius: 2px;
+}
+
+html[data-theme="doom"] .vorschlaege button:hover {
+  background: #2a1511;
+  border-color: #ff4a1a;
+  box-shadow: 0 0 12px rgba(176, 13, 13, 0.4);
+}
+
+html[data-theme="doom"] #neu {
+  padding: 4px 14px 2px;
+  font: 500 1.15rem/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eadcc6;
+  border: 1px solid #5a1a0e;
+  border-radius: 2px;
+}
+
+html[data-theme="doom"] #neu:hover { background: #2a1511; border-color: #ff4a1a; }
+
+html[data-theme="doom"] footer { background: #100b09; border-top: 2px solid #5a1a0e; }
+
+html[data-theme="doom"] #eingabe {
+  background: #0a0605;
+  border: 2px solid #5a1a0e;
+  border-radius: 2px;
+}
+
+html[data-theme="doom"] #eingabe:focus-within {
+  border-color: #ff4a1a;
+  box-shadow: 0 0 14px rgba(255, 74, 26, 0.45);
+}
+
+html[data-theme="doom"] #frage { font: 500 1.4rem/1.2 var(--sans); color: #ffe9c7; caret-color: #ff4a1a; }
+html[data-theme="doom"] #frage::placeholder { color: #7a6858; }
+
+html[data-theme="doom"] #senden {
+  width: 40px;
+  height: 40px;
+  color: #ffe9c7;
+  background: linear-gradient(#d4180a, #7a0b03);
+  border: 1px solid #ff4a1a;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(212, 24, 10, 0.55);
+}
+
+html[data-theme="doom"] #senden:hover:not(:disabled) { filter: brightness(1.25); }
+html[data-theme="doom"] footer small { font-size: 1rem; color: #7a6858; }
+
+/* Design-Dropdown */
+html[data-theme="doom"] :is(#design, #bild, #farbe, #spiel) {
+  padding: 4px 12px 2px;
+  font: 700 1.05rem/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd9a0;
+  background: linear-gradient(#c01408, #6e0a04);
+  border: 1px solid #ff4a1a;
+  border-radius: 2px;
+  box-shadow: 0 0 8px #b00d0d88;
+}
+
+/* Spiel-Modus */
+html[data-theme="doom"] #spielmodus {
+  padding: 4px 14px 2px;
+  font: 500 1.15rem/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eadcc6;
+  border: 1px solid #5a1a0e;
+  border-radius: 2px;
+}
+html[data-theme="doom"] #spielmodus::before { border-radius: 0; }
+html[data-theme="doom"] #spielmodus[aria-pressed="true"] {
+  color: #ffd9a0;
+  background: linear-gradient(#c01408, #6e0a04);
+  border-color: #ff4a1a;
+  box-shadow: 0 0 10px rgba(212, 24, 10, 0.6);
+}
+html[data-theme="doom"] #spielmodus[aria-pressed="true"]::before { background: #ffd24a; box-shadow: 0 0 6px #ff6a00; }
+
+html[data-theme="doom"] .spielkarte {
+  background: #1d1512;
+  border: 1px solid #4a1c12;
+  border-left: 4px solid #d4180a;
+  border-radius: 2px;
+}
+html[data-theme="doom"] .spiel-kopf { font-size: 1.4rem; letter-spacing: 0.06em; text-transform: uppercase; color: #eadcc6; }
+html[data-theme="doom"] .spiel-punkte { color: #ff6a00; }
+html[data-theme="doom"] .spiel-hinweis,
+html[data-theme="doom"] .spiel-status { font-size: 1.15rem; line-height: 1.1; color: #a08e7a; }
+html[data-theme="doom"] .spiel-status.bereit { color: #ffb347; }
+html[data-theme="doom"] .spiel-canvas { border: 1px solid #5a1a0e; border-radius: 2px; }
+
+/* Seitenbilder (nur auf breiten Bildschirmen, sonst verdeckt der Chat sie) */
+@media (min-width: 901px) {
+  html[data-theme="doom"] body::after {
+    display: block;
+    background-image: url("../art/doom-links.svg"), url("../art/doom-rechts.svg");
+  }
+}

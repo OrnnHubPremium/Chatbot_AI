@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki-Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Schriften, die jedes Design braucht. Design-eigene Schriften laden die Theme-Dateien selbst. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+  <!-- Gemeinsame Struktur (für alle Designs gleich) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/spielmodus.css">
+  <link rel="stylesheet" href="css/bilder.css">
+
+  <script>
+    /* Gespeicherte Auswahl sofort setzen, damit nichts flackert.
+       Konvention: Design "xyz" = Datei themes/xyz.css */
+    (function () {
+      var d = document.documentElement;
+      function lies(k, std) {
+        var v = std;
+        try { v = localStorage.getItem(k) || std; } catch (e) {}
+        return /^[a-z0-9-]+$/.test(v) ? v : std;
+      }
+      var id = lies("theme", "standard");
+      d.dataset.theme = id;
+      var farbe = lies("farbe", "blau");
+      if (farbe !== "blau") d.dataset.farbe = farbe;
+      var bild = lies("bild", "auto");
+      if (bild !== "auto") d.dataset.bild = bild;
+      document.write('<link id="theme-css" rel="stylesheet" href="themes/' + id + '.css">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="themes/standard.css"></noscript>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Wiki-Bot</h1>
+        <p>Antworten aus der deutschen Wikipedia</p>
+      </div>
+      <div class="header-tools">
+        <button id="spielmodus" type="button" aria-pressed="false" title="Nach jeder Frage ein Flappy-Spiel spielen, um die Antwort freizuschalten">Spiel-Modus</button>
+        <select id="spiel" aria-label="Spiel wählen" title="Welches Spiel im Spiel-Modus?"></select>
+        <!-- Die Optionen werden aus js/themes.js befüllt -->
+        <select id="design" aria-label="Design wählen" title="Design wählen"></select>
+        <select id="farbe" aria-label="Farbe wählen" title="Farbe (nur Standard-Design)"></select>
+        <select id="bild" aria-label="Seitenbild wählen" title="Seitenbild wählen"></select>
+        <button id="neu" type="button" hidden>Neuer Chat</button>
+      </div>
+    </header>
+
+    <div id="chat" role="log" aria-live="polite">
+      <section id="leer">
+        <h2>Was möchtest du nachschlagen?</h2>
+        <p>Stell eine Frage zu einem Thema, einer Person oder einem Ort.</p>
+        <div class="vorschlaege">
+          <button type="button">Wer war Johann Wolfgang von Goethe?</button>
+          <button type="button">Wie funktioniert Photosynthese?</button>
+          <button type="button">Wie entsteht ein Regenbogen?</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div id="eingabe">
+        <textarea id="frage" rows="1" placeholder="Frag etwas …" aria-label="Deine Frage" autofocus></textarea>
+        <button id="senden" type="button" aria-label="Senden" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+      <small>Der Bot antwortet nur anhand von Wikipedia-Artikeln und kann sich irren.</small>
+    </footer>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+/* =============================================================
+   Gemeinsame Struktur: Layout, Header, Chat, Eingabe.
+   Farben, Schriften und Looks kommen aus themes/<name>.css
+   (die Variablen --bg, --surface, --ink ... definiert das Design).
+   ============================================================= */
+
+* { box-sizing: border-box; }
+
+/* Die Seite selbst scrollt nie, nur der Chat-Verlauf (#chat) scrollt.
+   So bleiben die fest verankerten Seitenbilder garantiert stehen. */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, textarea, select { font: inherit; color: inherit; }
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Layout ---------------------------------------------------- */
+
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-inline: 1px solid var(--line);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  margin: 0;
+  font: 600 1.375rem/1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#neu {
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#neu:hover { background: var(--bg); border-color: var(--muted); }
+
+/* Design-Auswahl (Dropdown) */
+:is(#design, #bild, #farbe, #spiel) {
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+:is(#design, #bild, #farbe, #spiel):hover { border-color: var(--muted); }
+
+/* aufgeklappte Liste lesbar halten, egal wie das Design den Select einfärbt */
+:is(#design, #bild, #farbe, #spiel) option { background: var(--surface); color: var(--ink); }
+
+/* Farbwahl wirkt nur im Standard-Design, sonst ausblenden */
+html:not([data-theme="standard"]) #farbe { display: none; }
+
+/* Spiel-Auswahl nur zeigen, wenn der Spiel-Modus an ist */
+#spielmodus[aria-pressed="false"] ~ #spiel { display: none; }
+
+/* Verlauf --------------------------------------------------- */
+
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.row { display: flex; gap: 12px; align-items: flex-start; }
+.row.user { justify-content: flex-end; }
+
+.avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 0.95rem/1 var(--serif);
+}
+
+.msg {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user .msg {
+  max-width: 80%;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 18px 18px 4px 18px;
+}
+
+.bot .msg {
+  max-width: 62ch;
+  font: 400 1.0625rem/1.65 var(--serif);
+}
+
+.bot .msg.fehler {
+  font: 400 0.9375rem/1.5 var(--sans);
+  color: var(--danger);
+}
+
+/* Tipp-Anzeige */
+.tippt {
+  display: inline-flex;
+  gap: 5px;
+  padding-top: 9px;
+}
+
+.tippt i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: puls 1.1s ease-in-out infinite;
+}
+
+.tippt i:nth-child(2) { animation-delay: 0.15s; }
+.tippt i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes puls {
+  0%, 70%, 100% { opacity: 0.3; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Startansicht ---------------------------------------------- */
+
+#leer {
+  margin: auto;
+  width: 100%;
+  max-width: 440px;
+}
+
+#leer h2 {
+  margin: 0 0 6px;
+  font: 600 1.75rem/1.25 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+#leer p { margin: 0 0 20px; color: var(--muted); }
+
+.vorschlaege { display: flex; flex-direction: column; gap: 8px; }
+
+.vorschlaege button {
+  padding: 11px 16px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.vorschlaege button:hover { background: var(--bg); border-color: var(--accent); }
+
+/* Eingabe --------------------------------------------------- */
+
+footer {
+  padding: 12px 24px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+#eingabe {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#eingabe:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#frage {
+  flex: 1;
+  min-height: 28px;
+  max-height: 160px;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: none;
+  line-height: 1.5;
+}
+
+#frage::placeholder { color: var(--muted); }
+
+#senden {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+#senden:active:not(:disabled) { transform: scale(0.94); }
+#senden:disabled { opacity: 0.3; cursor: default; }
+
+footer small {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Seitenbilder -----------------------------------------------
+   Leere Ebene hinter dem Chat. Ein Design schaltet sie in
+   seiner eigenen CSS-Datei ein (display + background-image). */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  transform: translateZ(0); /* eigene Ebene, wird beim Scrollen nicht neu gezeichnet */
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: left bottom, right bottom;
+  background-size: auto 100%, auto 100%;
+}
+
+/* Kleine Bildschirme ---------------------------------------- */
+
+@media (max-width: 560px) {
+  .app { border-inline: 0; }
+  header, #chat { padding-inline: 16px; }
+  footer { padding-inline: 16px; }
+  .user .msg { max-width: 88%; }
+  .header-tools { width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
