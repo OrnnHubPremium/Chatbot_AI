@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple KI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body id="basic-light-mode">
+
+  <!-- Header mit Avatar -->
+  <div class="header headerD">
+    <button id="chat-sidebar-toggle" class="sidebar-toggle sidebar-toggleD" type="button" aria-label="Chatliste öffnen" aria-expanded="false" aria-controls="chat-sidebar">☰</button>
+    <button id="profile-toggle" class="avatar avatarD" type="button" aria-label="Profil öffnen" aria-haspopup="dialog" aria-expanded="false">?</button>
+    
+    <section id="profile-popup" class="profile-popup profile-popupD" role="dialog" aria-label="Profil" hidden>
+      
+      <!-- Profile Pop-Up-->
+      <div id="profile-home">
+        <h2 class="profile-name"></h2>
+        <h3 class="profile-rank"></h3>
+        <p class="profile-exp"></p>
+        <p class="profile-next-rank"></p>
+        <div class="profile-actions">
+          <button class="profile-btn profile-btn-invD" type="button">Inventar</button>
+          <button class="profile-btn profile-btn-shopD" type="button">Shop</button>
+        </div>
+      </div>
+
+
+      <div id="profile-detail" class="profile-detail" hidden>
+        <div class="profile-detail-header">
+          <button id="profile-back" class="profile-back" type="button" aria-label="Zurück zum Profil">&lt;</button>
+          <h2 id="profile-detail-title" class="profile-detail-title"></h2>
+        </div>
+
+
+
+        <div id="inventory-content" class="inventory-content" hidden>
+          <section class="inventory-category inventory-background-category">
+            <h3 class="inventory-category-title">Hintergrund</h3>
+            <div class="inventory-background-items"></div>
+          </section>
+          <section class="inventory-category">
+            <h3 class="inventory-category-title">Sonstiges</h3>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside id="chat-sidebar" class="chat-sidebar chat-sidebarD" aria-label="Chats" aria-hidden="true">
+    <button id="new-chat" class="new-chat new-chatD" type="button">＋ Neuer Chat</button>
+
+    <!-- Ordner und Chats scrollen gemeinsam -->
+    <div class="sidebar-scroll">
+
+      <!-- Ordner -->
+      <section class="sidebar-section" aria-labelledby="folder-title">
+        <div class="sidebar-section-head">
+          <h2 id="folder-title" class="chat-sidebar-title">Ordner</h2>
+          <button id="new-folder" class="new-folder new-folderD" type="button" title="Neuer Ordner" aria-label="Neuen Ordner erstellen" aria-expanded="false" aria-controls="folder-form">＋</button>
+        </div>
+        <form id="folder-form" class="folder-form" hidden>
+          <input id="folder-name" class="folder-name-input folder-name-inputD" type="text" maxlength="40" placeholder="Name des Ordners" aria-label="Name des neuen Ordners" autocomplete="off">
+          <button class="folder-form-btn folder-form-btnD" type="submit">Erstellen</button>
+        </form>
+        <div id="folder-list" class="folder-list"></div>
+      </section>
+
+      <!-- Chats ohne Ordner (hierher ziehen = aus dem Ordner nehmen) -->
+      <section id="chats-section" class="sidebar-section chats-section chats-sectionD" aria-labelledby="chats-title">
+        <h2 id="chats-title" class="chat-sidebar-title">Chats</h2>
+        <nav id="chat-list" class="chat-list" aria-label="Chats ohne Ordner"></nav>
+      </section>
+
+    </div>
+  </aside>
+
+
+  <!-- Inhaltsbereich: Chat und Eingabe zusammen, 60% breit und zentriert -->
+  <div class="main mainD">
+
+    <!-- Hier erscheinen die Nachrichten (scrollbar) -->
+    <div id="chat" class="chat-con chat-conD">
+
+    </div>
+
+    <!-- Darunter: Eingabefeld und Senden-Knopf -->
+    <form id="formular" class="form-con form-conD">
+      <button id="btn-quiz" class="quiz-btn quiz-btnD" type="button" disabled>Quiz</button>
+      <div class="quiz-input-wrapper quiz-input-wrapperD">
+        <button id="quiz-prefix" class="quiz-prefix quiz-prefixD" type="button" aria-label="Quiz-Modus beenden" hidden>Quiz:</button>
+        <input id="input-chat" class="chat-input chat-inputD" type="text" placeholder="Nachricht schreiben …" autocomplete="off">
+      </div>
+      <button id="btn-send" class="send-btn send-btnD" type="submit" aria-label="Senden" title="Senden">➤</button>
+    </form>
+
+  </div>
+
+  <!-- Bestaetigungs-Fenster in der Bildschirmmitte (z. B. "Chat löschen?") -->
+  <dialog id="confirm-dialog" class="confirm-dialog confirm-dialogD" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title" class="confirm-title confirm-titleD"></h2>
+    <p id="confirm-text" class="confirm-text confirm-textD"></p>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" class="confirm-btn confirm-cancelD" type="button">Abbrechen</button>
+      <button id="confirm-ok" class="confirm-btn confirm-dangerD" type="button">Löschen</button>
+    </div>
+  </dialog>
+
+  <script src="/static/stats.js"></script>
+  <script src="/static/script.js"></script>
+  <script src="/static/quiz.js"></script>   <!-- vor chat.js laden! -->
+  <script src="/static/ordner.js"></script> <!-- vor chat.js laden! -->
+  <script src="/static/chat.js"></script>
+  
+</body>
+</html>

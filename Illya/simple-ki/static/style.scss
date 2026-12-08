@@ -1,0 +1,786 @@
+@use "design/main";
+@use "profile";
+
+// Aufbau der Seite (Groessen, Abstaende, Positionen, Animationen).
+// Farben und Schrift stehen im Thema: design/types/basic_light_mode.scss
+
+$spalte: 760px;   // Breite der Chatspalte (wie in der Fast KI)
+
+
+// Elemente mit dem HTML-Attribut "hidden" bleiben immer unsichtbar –
+// auch wenn eine andere Regel ihnen "display: flex" o. Ae. gibt.
+[hidden] {
+    display: none !important;
+}
+
+
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    position: relative;
+    flex-shrink: 0;
+    height: 60px;
+    border-bottom: 1px solid;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.chat-sidebar {
+    position: fixed;
+    z-index: 4;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    width: min(270px, calc(100vw - 48px));
+    padding: 14px 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid;
+    box-shadow: 8px 0 24px rgba(20, 30, 40, 0.12);
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+
+    &.is-open {
+        transform: translateX(0);
+    }
+}
+
+.sidebar-toggle,
+.new-chat,
+.chat-list-item {
+    border: 1px solid;
+    cursor: pointer;
+}
+
+.sidebar-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.new-chat {
+    min-height: 38px;
+    margin: 0 4px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.chat-sidebar-title {
+    margin: 4px 0 0;
+    padding: 0 10px;
+}
+
+// Ordner und Chats scrollen gemeinsam unter "Neuer Chat"
+.sidebar-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 12px;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 10px;
+}
+
+.sidebar-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 6px;
+}
+
+.sidebar-empty {
+    margin: 2px 10px 6px;
+}
+
+.chat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.chat-list-item {
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 10px;
+    overflow: hidden;
+    border-radius: 8px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// Eine Chat-Zeile: Titel + ⋯-Knopf (erscheint beim Darueberfahren)
+.chat-list-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 8px;
+
+    .chat-list-item {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+
+    &.is-dragging {
+        opacity: 0.5;
+    }
+}
+
+.chat-menu-btn {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.chat-list-row:hover .chat-menu-btn,
+.chat-list-row:focus-within .chat-menu-btn,
+.chat-menu-btn[aria-expanded="true"] {
+    opacity: 1;
+}
+
+// Chat umbenennen: Eingabefeld an Stelle des Titels
+.chat-rename {
+    flex: 1;
+    min-width: 0;
+    margin: 2px 0;
+    padding: 6px 8px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+// Chat-Menue (⋯)
+.chat-menu {
+    position: absolute;
+    z-index: 6;
+    top: calc(100% + 4px);
+    right: 0;
+    width: min(230px, 100%);
+    box-sizing: border-box;
+    padding: 6px;
+    border: 1px solid;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    // nicht genug Platz nach unten -> nach oben aufklappen
+    &.opens-up {
+        top: auto;
+        bottom: calc(100% + 4px);
+    }
+}
+
+.chat-menu-item {
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: pre;
+    cursor: pointer;
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+
+    // Pfeil fuer "weiter zu den Ordnern"
+    &.has-submenu::after {
+        content: "›";
+        margin-left: auto;
+    }
+
+    &.is-current::after {
+        content: "✓";
+        margin-left: auto;
+    }
+}
+
+.chat-menu-sep {
+    height: 1px;
+    margin: 4px 6px;
+}
+
+// Ordner
+.new-folder {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.folder-form {
+    display: flex;
+    gap: 6px;
+    padding: 2px 4px 6px;
+}
+
+.folder-name-input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 9px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+.folder-form-btn {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.folder {
+    border-radius: 8px;
+}
+
+.folder-head {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.folder-toggle {
+    flex: 1;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.folder-arrow {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform 150ms ease;
+}
+
+.folder.is-open .folder-arrow {
+    transform: rotate(90deg);
+}
+
+.folder-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.folder-count {
+    flex-shrink: 0;
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    text-align: center;
+}
+
+// ✎ und 🗑 erscheinen erst beim Darueberfahren oder per Tastatur –
+// vorher nehmen sie keinen Platz weg, damit der Ordnername voll lesbar ist
+.folder-action {
+    flex-shrink: 0;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+}
+
+.folder-head:hover .folder-action,
+.folder-head:focus-within .folder-action,
+.folder-action.is-confirm {
+    display: block;
+}
+
+.folder-rename {
+    flex: 1;
+    min-width: 0;
+    margin: 3px 0;
+    padding: 6px 8px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+// Chats im Ordner leicht eingerueckt
+.folder-chats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 2px 0 6px;
+    padding-left: 16px;
+}
+
+// Beim Ziehen eines Chats: Ziel gestrichelt markieren
+.folder.is-drop-target,
+.chats-section.is-drop-target {
+    outline: 2px dashed;
+    outline-offset: -2px;
+}
+
+// Auf Touch-Geraeten gibt es kein "Darueberfahren" – Knoepfe immer zeigen
+@media (hover: none) {
+    .chat-menu-btn {
+        opacity: 1;
+    }
+
+    .folder-action {
+        display: block;
+    }
+}
+
+.sidebar-toggle:focus-visible,
+.new-chat:focus-visible,
+.chat-list-item:focus-visible,
+.chat-menu-btn:focus-visible,
+.chat-menu-item:focus-visible,
+.new-folder:focus-visible,
+.folder-form-btn:focus-visible,
+.folder-toggle:focus-visible,
+.folder-action:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+}
+
+.exp-gain {
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 10px 16px;
+    border: 1px solid;
+    border-radius: 12px;
+    pointer-events: none;
+    animation: exp-gain-float 2.1s ease-out both;
+}
+
+@keyframes exp-gain-float {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 14px) scale(0.92);
+    }
+
+    15%, 65% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -42px) scale(0.98);
+    }
+}
+
+// Blinkender Cursor bei "Die KI überlegt..."
+@keyframes cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exp-gain {
+        animation-duration: 0.01ms;
+    }
+
+    .main .chat-con .chat-thinking::after {
+        animation: none;
+    }
+}
+
+
+
+// Inhaltsbereich: volle Breite, damit der Scrollbalken am rechten Rand sitzt.
+// Die Nachrichten und die Eingabeleiste stehen in einer 760px-Spalte in der Mitte.
+.main {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
+
+    // chat area
+    .chat-con {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px max(16px, calc((100% - #{$spalte}) / 2)) 8px;
+        display: flex;
+        flex-direction: column;
+
+        .chat-welcome {
+            max-width: 90%;
+            margin: auto;
+            text-align: center;
+        }
+
+        .chat-thinking {
+            width: fit-content;
+            margin: 18px 0;
+
+            &::after {
+                content: "▍";
+                margin-left: 4px;
+                animation: cursor-blink 1s steps(1) infinite;
+            }
+        }
+
+
+        .message-con {
+            width: fit-content;
+            margin: 18px 0;
+            white-space: pre-wrap;
+        }
+
+        // Nutzer: Blase rechts
+        .user {
+            max-width: 80%;
+            margin-left: auto;
+            padding: 10px 14px;
+        }
+
+        // KI: ohne Blase, volle Spaltenbreite
+        .assistant {
+            max-width: 100%;
+            margin-right: auto;
+            padding: 2px 0;
+        }
+
+        .error {
+            max-width: 100%;
+            margin-right: auto;
+            padding: 2px 0;
+        }
+
+    }
+
+
+    // input area: eine abgerundete Leiste mit Quiz, Eingabe und Senden
+    .form-con {
+        width: min(#{$spalte}, calc(100% - 32px));
+        margin: 8px auto 16px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 8px 8px 10px;
+        border: 1px solid;
+
+
+        .chat-input {
+            flex: 1;
+            padding: 8px 4px;
+        }
+
+        .send-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            cursor: pointer;
+
+
+            &:disabled {
+                cursor: default;
+            }
+        }
+
+        .quiz-btn {
+            flex-shrink: 0;
+            height: 32px;
+            padding: 0 14px;
+            border: 1px solid;
+            cursor: pointer;
+
+            &:disabled {
+                cursor: default;
+            }
+        }
+
+        // Bereich fuer "Quiz:"-Praefix und Eingabefeld
+        .quiz-input-wrapper {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            align-items: center;
+            border: 0;
+            overflow: hidden;
+
+            .chat-input {
+                min-width: 0;
+                border: 0;
+                border-radius: 0;
+                outline: none;
+                background: transparent;
+            }
+        }
+
+        .quiz-prefix {
+            flex-shrink: 0;
+            margin: 0 6px 0 0;
+            padding: 3px 10px;
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .send-btn:focus-visible,
+        .quiz-btn:focus-visible,
+        .quiz-prefix:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
+
+
+    // Quiz im Chat (Aufbau; Farben und Schrift stehen im Thema)
+    .quiz-block {
+        // Nicht schrumpfen! Der Chat ist eine Flex-Spalte – ohne diese Zeile wird der Block
+        // (wegen overflow: hidden) zusammengedrueckt und die Antworten werden abgeschnitten.
+        flex-shrink: 0;
+        width: 100%;
+        margin: 18px 0;
+        box-sizing: border-box;
+        border: 1px solid;
+        border-left-width: 4px;
+        overflow: hidden;
+    }
+
+    .quiz-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        // Pfeil, der sich beim Aufklappen dreht
+        &::before {
+            content: "▸";
+            transition: transform 150ms ease;
+        }
+    }
+
+    .quiz-block[open] > .quiz-head::before {
+        transform: rotate(90deg);
+    }
+
+    .quiz-pending .quiz-head {
+        cursor: default;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    .quiz-title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .quiz-score {
+        padding: 2px 8px;
+    }
+
+    .quiz-body {
+        padding: 0 16px 16px;
+    }
+
+    .quiz-meta,
+    .quiz-hint,
+    .quiz-loading,
+    .quiz-error {
+        margin: 0 0 8px;
+    }
+
+    .quiz-question {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid;
+    }
+
+    // Kopf einer Frage: Text links, EXP-Abzeichen rechts
+    .quiz-question-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .quiz-question-text {
+        margin: 0;
+    }
+
+    .quiz-exp-badge {
+        flex-shrink: 0;
+        margin-top: 1px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .quiz-option {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+        padding: 8px 12px;
+        border: 1px solid;
+        text-align: left;
+        cursor: pointer;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    .quiz-explanation {
+        margin: 6px 0 0;
+    }
+
+    .quiz-result {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+        padding: 10px 12px;
+    }
+
+    .quiz-action {
+        padding: 6px 12px;
+        border: 0;
+        cursor: pointer;
+    }
+}
+
+// Bestaetigungs-Fenster in der Bildschirmmitte (z. B. "Chat löschen?")
+.confirm-dialog {
+    width: min(380px, calc(100vw - 32px));
+    box-sizing: border-box;
+    margin: auto;            // mittig auf dem Bildschirm
+    padding: 22px 22px 18px;
+    border: 1px solid;
+    border-radius: 16px;
+
+    &[open] {
+        animation: confirm-auf 160ms ease-out;
+    }
+}
+
+.confirm-title {
+    margin: 0 0 8px;
+}
+
+.confirm-text {
+    margin: 0 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.confirm-btn {
+    min-width: 96px;
+    padding: 9px 16px;
+    border: 1px solid;
+    border-radius: 10px;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+@keyframes confirm-auf {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-dialog[open] {
+        animation: none;
+    }
+}
+
+// Waehrend die KI antwortet oder ein Quiz erstellt, sind "Neuer Chat" und die Chatliste gesperrt
+.new-chat:disabled,
+.chat-list-item:disabled {
+    cursor: not-allowed;
+}

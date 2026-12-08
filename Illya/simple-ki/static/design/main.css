@@ -1,0 +1,187 @@
+#basic-light-mode {
+  background: #f5f5f5;
+}
+#basic-light-mode .headerD {
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+}
+#basic-light-mode .headerD .avatarD {
+  background: #d1e7ff;
+  color: #334155;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+#basic-light-mode .headerD .profile-popupD {
+  background: #fff;
+  border-color: #d7dce1;
+  color: #263746;
+}
+#basic-light-mode .headerD .profile-popupD .profile-rank {
+  color: #607d91;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#basic-light-mode .headerD .profile-popupD .profile-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+#basic-light-mode .headerD .profile-popupD .profile-exp {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+#basic-light-mode .headerD .profile-popupD .profile-next-rank {
+  color: #5c6670;
+  font-size: 0.8rem;
+}
+#basic-light-mode .headerD .profile-popupD .profile-detail-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+#basic-light-mode .headerD .profile-popupD .inventory-category-title {
+  color: #263746;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+#basic-light-mode .headerD .profile-popupD .inventory-theme-option {
+  background: #eeffea;
+  border-color: #c8d8e2;
+  color: #334e60;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+#basic-light-mode .headerD .profile-popupD .inventory-theme-option:hover {
+  background: #e4eff6;
+  border-color: #9fb9ca;
+}
+#basic-light-mode .headerD .profile-popupD .profile-back {
+  background: #e4eff6;
+  border-color: #c8d8e2;
+  color: #334e60;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+#basic-light-mode .headerD .profile-popupD .profile-back:hover {
+  background: #eeffea;
+}
+#basic-light-mode .headerD .profile-popupD .profile-btn-invD {
+  background: #eeffea;
+  border-color: #c8d8e2;
+  color: #334e60;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+#basic-light-mode .headerD .profile-popupD .profile-btn-invD:hover {
+  background: #e4eff6;
+  border-color: #9fb9ca;
+}
+#basic-light-mode .headerD .profile-popupD .profile-btn-shopD {
+  background: #e8eaff;
+  border-color: #c8d8e2;
+  color: #334e60;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+#basic-light-mode .headerD .profile-popupD .profile-btn-shopD:hover {
+  background: #e4eff6;
+  border-color: #9fb9ca;
+}
+#basic-light-mode .chat-sidebarD {
+  background: #fff;
+  border-color: #d7dce1;
+  color: #263746;
+}
+#basic-light-mode .sidebar-toggleD,
+#basic-light-mode .new-chatD,
+#basic-light-mode .chat-list-item {
+  background: #fff;
+  border-color: #d7dce1;
+  color: #263746;
+}
+#basic-light-mode .sidebar-toggleD:hover,
+#basic-light-mode .new-chatD:hover,
+#basic-light-mode .chat-list-item:hover,
+#basic-light-mode .chat-list-item.is-active {
+  background: #e4eff6;
+  border-color: #9fb9ca;
+}
+#basic-light-mode .new-chatD {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+#basic-light-mode .chat-sidebar-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+#basic-light-mode .chat-welcomeD {
+  color: #263746;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#basic-light-mode .chat-thinkingD {
+  color: #92999f;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+#basic-light-mode .exp-gainD {
+  background: #e9f8ef;
+  border-color: #a8d7ba;
+  color: #236642;
+}
+#basic-light-mode .exp-gain-total {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#basic-light-mode .exp-gain-bonus {
+  color: #557565;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+#basic-light-mode .chat-list-item {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+#basic-light-mode .mainD .chat-conD .message-conD {
+  border-radius: 8px;
+}
+#basic-light-mode .mainD .chat-conD .userD {
+  margin-left: auto;
+  background-color: #d1e7ff;
+  border: 1px solid #dddddd;
+}
+#basic-light-mode .mainD .chat-conD .assistantD {
+  background: #fff;
+  border: 1px solid #dddddd;
+}
+#basic-light-mode .mainD .chat-conD .errorD {
+  background: #ffe0e0;
+}
+#basic-light-mode .mainD .form-conD .chat-inputD {
+  font-size: 1rem;
+  border: 1px solid #cccccc;
+  border-radius: 20px 0 0 20px;
+}
+#basic-light-mode .mainD .form-conD .send-btnD {
+  font-size: 1rem;
+  border-radius: 0 20px 20px 0;
+  background-color: #607d91;
+  color: white;
+}
+#basic-light-mode .mainD .form-conD .send-btnD:disabled {
+  background-color: #a0a0a0;
+}
+#basic-light-mode .quiz-btnD {
+  font-size: 1rem;
+  border: 1px solid #607d91;
+  background-color: #ffffff;
+  color: #607d91;
+  border-radius: 20px;
+  margin: 0 8px;
+}/*# sourceMappingURL=main.css.map */

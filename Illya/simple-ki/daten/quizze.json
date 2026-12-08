@@ -1,0 +1,40 @@
+{
+  "e9fecf3ef4b94314a7a9cce60283ae1b": {
+    "erstellt": "2026-12-07",
+    "fragen": [
+      {
+        "richtig": 3,
+        "erklaerung": "Caesar wurde von seinen Feinden getötet.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 3,
+        "erklaerung": "Gemäß der römischen Legende wurde Rom gegründet.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Der Weströmische Reich fiel an Odoacer.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Ihre genaue Geburtstagssaison ist jedoch nicht genau bekannt.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Die Osmanen übernahmen die Stadt Konstantinopel.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      }
+    ],
+    "beantwortet": {
+      "0": 0
+    }
+  }
+}
