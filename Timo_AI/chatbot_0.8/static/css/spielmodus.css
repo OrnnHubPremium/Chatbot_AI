@@ -1,0 +1,101 @@
+/* =============================================================
+   Spiel-Modus: Schalter im Header und Spielkarte im Chat.
+   Design-spezifische Anpassungen stehen in themes/<name>.css
+   ============================================================= */
+
+:is(#spielmodus, #wikimodus) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+:is(#spielmodus, #wikimodus)::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+:is(#spielmodus, #wikimodus):hover { border-color: var(--muted); }
+
+:is(#spielmodus, #wikimodus)[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+:is(#spielmodus, #wikimodus)[aria-pressed="true"]::before { background: var(--accent); }
+
+.spielkarte {
+  width: min(100%, 360px);
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.spiel-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 0.9375rem;
+}
+
+.spiel-punkte { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.spiel-hinweis,
+.spiel-status {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.spiel-status { margin: 10px 0 0; min-height: 2.8em; }
+.spiel-status.bereit { color: var(--accent); font-weight: 500; }
+
+.spiel-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 420;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Spielfläche und Quiz ------------------------------------- */
+
+.spiel-buehne { display: block; }
+
+.quiz-frage { margin: 4px 0 12px; font-weight: 600; line-height: 1.4; }
+
+.quiz-rueckmeldung {
+  margin: 10px 0 0;
+  min-height: 2.8em;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Die Antwort-Buttons sitzen in .vorschlaege und übernehmen so den Look jedes Designs */
+.quiz-antworten button:disabled { pointer-events: none; }
+.quiz-antworten button:disabled:not(.richtig):not(.falsch) { opacity: 0.65; }
+
+html[data-theme] .vorschlaege.quiz-antworten button.richtig {
+  background: #2e9e5b; color: #ffffff; border-color: #1f7a44;
+}
+html[data-theme] .vorschlaege.quiz-antworten button.falsch {
+  background: #d64545; color: #ffffff; border-color: #a83232;
+}

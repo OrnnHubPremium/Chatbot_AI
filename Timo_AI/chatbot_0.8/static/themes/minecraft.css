@@ -1,0 +1,188 @@
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
+/* =============================================================
+   Design: Minecraft (Erde, Gras, Inventar-Grau, Block-Look)
+   ============================================================= */
+
+html[data-theme="minecraft"] {
+  --bg: #6b4a2f;
+  --surface: #c6c6c6;
+  --ink: #1f1f1f;
+  --muted: #555555;
+  --line: #373737;
+  --accent: #5b8731;
+  --accent-ink: #ffffff;
+  --accent-soft: #8fb55f;
+  --danger: #ff5555;
+  --sans: "VT323", ui-monospace, monospace;
+  --serif: "VT323", ui-monospace, monospace;
+}
+
+html[data-theme="minecraft"] body {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  background: conic-gradient(#7a5638 25%, #6b4a2f 0 50%, #7a5638 0 75%, #6b4a2f 0) 0 0 / 32px 32px;
+}
+
+/* Grasstreifen oben */
+html[data-theme="minecraft"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 28px;
+  background:
+    linear-gradient(#3f6b1f, #3f6b1f) 0 100% / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, #5d9b2f 0 16px, #4f8a27 16px 32px);
+}
+
+html[data-theme="minecraft"] .app {
+  position: relative;
+  height: calc(100dvh - 52px);
+  margin: 40px auto 12px;
+  background: #c6c6c6;
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: inset 3px 3px 0 #fff, inset -3px -3px 0 #555;
+}
+
+html[data-theme="minecraft"] header { border-bottom: 3px solid #555; }
+html[data-theme="minecraft"] header h1 { font: 400 2.2rem/1 var(--serif); color: #404040; letter-spacing: 0; }
+html[data-theme="minecraft"] header p { font-size: 1.15rem; color: #555; }
+
+html[data-theme="minecraft"] #chat {
+  margin: 12px;
+  padding: 16px;
+  background: #8b8b8b;
+  box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff;
+}
+
+html[data-theme="minecraft"] .user .msg {
+  padding: 6px 14px;
+  color: #fff;
+  background: #5b8731;
+  border: 2px solid #000;
+  border-radius: 0;
+  text-shadow: 2px 2px 0 #20300f;
+  box-shadow: inset 3px 3px 0 #7fb347, inset -3px -3px 0 #3d5e1f;
+}
+
+html[data-theme="minecraft"] .bot .msg {
+  padding: 6px 14px;
+  font: 400 1.35rem/1.25 var(--serif);
+  color: #fff;
+  background: #1e1e1e;
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #3d3d3d;
+}
+
+html[data-theme="minecraft"] .bot .msg.fehler { font: 400 1.3rem/1.25 var(--sans); color: #ff5555; }
+
+html[data-theme="minecraft"] .avatar {
+  width: 34px;
+  height: 34px;
+  margin-top: 0;
+  border: 2px solid #000;
+  border-radius: 0;
+  color: #fff;
+  font: 400 1.3rem/1 var(--serif);
+  text-shadow: 2px 2px 0 #20300f;
+  background: linear-gradient(#5d9b2f 0 38%, #866043 38%);
+}
+
+html[data-theme="minecraft"] .tippt i { width: 8px; height: 8px; border-radius: 0; background: #fff; }
+
+html[data-theme="minecraft"] #leer h2 { font: 400 2.2rem/1.1 var(--serif); color: #1f1f1f; letter-spacing: 0; }
+html[data-theme="minecraft"] #leer p { color: #373737; }
+
+/* Block-Buttons */
+html[data-theme="minecraft"] .vorschlaege button,
+html[data-theme="minecraft"] :is(#neu, .pille),
+html[data-theme="minecraft"] #senden {
+  color: #fff;
+  background: #6f6f6f;
+  border: 2px solid #000;
+  border-radius: 0;
+  text-shadow: 2px 2px 0 #3e3e3e;
+  box-shadow: inset 3px 3px 0 #a8a8a8, inset -3px -3px 0 #3a3a3a;
+}
+
+html[data-theme="minecraft"] .vorschlaege button,
+html[data-theme="minecraft"] :is(#neu, .pille) { font: 400 1.3rem/1.1 var(--serif); }
+
+html[data-theme="minecraft"] .vorschlaege button:hover,
+html[data-theme="minecraft"] :is(#neu, .pille):hover,
+html[data-theme="minecraft"] #senden:hover:not(:disabled) { background: #6e78c8; border-color: #000; }
+
+html[data-theme="minecraft"] #senden { width: 40px; height: 40px; }
+html[data-theme="minecraft"] #senden:disabled { opacity: 0.55; }
+
+html[data-theme="minecraft"] footer { border-top: 3px solid #555; }
+
+html[data-theme="minecraft"] #eingabe {
+  background: #000;
+  border: 2px solid #a0a0a0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="minecraft"] #eingabe:focus-within { border-color: #fff; box-shadow: none; }
+html[data-theme="minecraft"] #frage { color: #fff; font: 400 1.35rem/1.25 var(--serif); }
+html[data-theme="minecraft"] #frage::placeholder { color: #8b8b8b; }
+html[data-theme="minecraft"] footer small { font-size: 1.1rem; color: #373737; }
+
+/* Design-Dropdown */
+html[data-theme="minecraft"] :is(#design, #bild, #farbe, #spiel) {
+  padding: 5px 10px 3px;
+  font: 400 1.2rem/1.1 var(--serif);
+  color: #fff;
+  background: #6f6f6f;
+  border: 2px solid #000;
+  border-radius: 0;
+  text-shadow: 2px 2px 0 #3e3e3e;
+  box-shadow: inset 3px 3px 0 #a8a8a8, inset -3px -3px 0 #3a3a3a;
+}
+
+/* Spiel-Modus */
+html[data-theme="minecraft"] :is(#spielmodus, #wikimodus) {
+  padding: 5px 12px 3px;
+  font: 400 1.2rem/1.1 var(--serif);
+  color: #fff;
+  background: #6f6f6f;
+  border: 2px solid #000;
+  border-radius: 0;
+  text-shadow: 2px 2px 0 #3e3e3e;
+  box-shadow: inset 3px 3px 0 #a8a8a8, inset -3px -3px 0 #3a3a3a;
+}
+html[data-theme="minecraft"] :is(#spielmodus, #wikimodus)::before { border-radius: 0; background: #a8a8a8; }
+html[data-theme="minecraft"] :is(#spielmodus, #wikimodus)[aria-pressed="true"] {
+  background: #5b8731;
+  box-shadow: inset 3px 3px 0 #7fb347, inset -3px -3px 0 #3d5e1f;
+}
+html[data-theme="minecraft"] :is(#spielmodus, #wikimodus)[aria-pressed="true"]::before { background: #fff; }
+
+html[data-theme="minecraft"] .spielkarte {
+  padding: 12px;
+  background: #c6c6c6;
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: inset 3px 3px 0 #fff, inset -3px -3px 0 #555;
+}
+html[data-theme="minecraft"] .spiel-kopf { font-size: 1.4rem; color: #1f1f1f; }
+html[data-theme="minecraft"] .spiel-punkte { color: #2f5a14; }
+html[data-theme="minecraft"] .spiel-hinweis,
+html[data-theme="minecraft"] .spiel-status { font-size: 1.2rem; line-height: 1.1; color: #373737; }
+html[data-theme="minecraft"] .spiel-status.bereit { color: #2f5a14; }
+html[data-theme="minecraft"] .spiel-canvas { border: 3px solid #000; border-radius: 0; }
+
+/* Seitenbilder (nur auf breiten Bildschirmen, sonst verdeckt der Chat sie) */
+@media (min-width: 901px) {
+  html[data-theme="minecraft"] body::after {
+    display: block;
+    top: 28px; /* unter dem Grasstreifen */
+    background-image: url("../art/minecraft-links.svg"), url("../art/minecraft-rechts.svg");
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-theme="minecraft"] .app { margin-top: 36px; }
+}
