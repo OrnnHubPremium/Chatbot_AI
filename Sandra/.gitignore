@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Geheime Einstellungen (nie hochladen!)
+.env
+searxng/settings.yml
+
+# Alte Sicherungen und Zwischenstaende
+backup_*/
+lumi_update_denkprozess/
+*.rag
+
+# Editor / System
+.vscode/
+.idea/
+.vs/
+*.log
+.DS_Store
+Thumbs.db

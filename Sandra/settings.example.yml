@@ -1,0 +1,20 @@
+# Vorlage fuer SearXNG. Kopieren nach "searxng/settings.yml" und
+# einen eigenen geheimen Schluessel eintragen, z. B. erzeugt mit:
+#   python -c "import secrets; print(secrets.token_hex(32))"
+use_default_settings: true
+
+general:
+  instance_name: "Lumi-Suche"
+
+server:
+  secret_key: "HIER-EIGENEN-SCHLUESSEL-EINTRAGEN"
+  limiter: false
+  image_proxy: false
+
+search:
+  safe_search: 1
+  default_lang: "de"
+  # JSON wird von web_search_service.py benoetigt
+  formats:
+    - html
+    - json

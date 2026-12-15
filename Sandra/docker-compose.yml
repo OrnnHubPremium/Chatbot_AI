@@ -1,0 +1,35 @@
+
+# Zugangsdaten kommen aus der Datei .env (wird von Docker automatisch gelesen)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: lumi-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - lumi_data:/var/lib/postgresql/data
+
+  # Offene Websuche (Meta-Suchmaschine): fragt mehrere
+  # Suchmaschinen gleichzeitig ab. In .env: SEARXNG_URL=http://127.0.0.1:8888
+  # Vorher searxng/settings.example.yml -> searxng/settings.yml kopieren.
+  searxng:
+    image: searxng/searxng:latest
+    container_name: lumi-search
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8888:8080"
+
+    volumes:
+      - ./searxng:/etc/searxng
+
+volumes:
+  lumi_data:

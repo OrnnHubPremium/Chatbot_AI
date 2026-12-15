@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi – Denkprozess-Demo</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --text:#1d2433; --muted:#6b7385; --line:#e3e6ee;
+          --ok:#1f8a4c; --warn:#b7791f; --fail:#c0392b; --run:#3b6fd8; --accent:#5b4bdb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:820px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  button { padding:0 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .examples { margin:10px 0 24px; font-size:13px; color:var(--muted); }
+  .examples a { color:var(--accent); cursor:pointer; margin-right:12px; text-decoration:none; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+  details > summary { cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; }
+  details > summary::-webkit-details-marker { display:none; }
+  .path { font-size:13px; color:var(--muted); font-weight:400; }
+  ol.steps { list-style:none; padding:0; margin:14px 0 0; }
+  ol.steps li { display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:14px; }
+  .dot { flex:0 0 10px; height:10px; border-radius:50%; margin-top:5px; }
+  .s-ok .dot{background:var(--ok)} .s-warning .dot{background:var(--warn)} .s-failed .dot{background:var(--fail)}
+  .s-running .dot{background:var(--run); animation:pulse 1s infinite} .s-skipped .dot{background:#aaa}
+  @keyframes pulse { 50% { opacity:.3; } }
+  .time { margin-left:auto; color:var(--muted); font-size:12px; white-space:nowrap; }
+  .det { color:var(--muted); font-size:12.5px; margin-top:4px; }
+  .det table { border-collapse:collapse; margin-top:4px; }
+  .det td { padding:1px 10px 1px 0; }
+  .think { white-space:pre-wrap; background:#f3f1ff; border-radius:8px; padding:8px; margin-top:6px; }
+  .answer { font-size:16px; line-height:1.55; }
+  .answer sup a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; margin-bottom:10px; }
+  .b-local { background:#e5f6ec; color:var(--ok); } .b-wiki { background:#e8effd; color:var(--run); } .b-none { background:#fdecea; color:var(--fail); }
+  .b-llama { background:#fff4e0; color:var(--warn); }
+  .sources { margin:12px 0 0; padding-left:18px; font-size:13.5px; }
+  .sources li { margin:4px 0; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lumi – Wissensassistent</h1>
+  <p class="sub">Demo: Antworten mit Quellen und sichtbarem Denkprozess (interne Datenbank zuerst, danach Wikipedia).</p>
+
+  <form id="f">
+    <input id="q" placeholder="Frage eingeben, z. B. Was ist Gamification?" autocomplete="off" maxlength="2000">
+    <button id="btn">Fragen</button>
+  </form>
+  <div class="examples">Beispiele:
+    <a data-q="Was ist Gamification?">Gamification</a>
+    <a data-q="Was ist die Hauptstadt von Deutschland?">Hauptstadt</a>
+    <a data-q="Gebe mir die von Deutschland die Hauptstadt">Hauptstadt (anders gefragt)</a>
+    <a data-q="Was ist Quantencomputing?">Quantencomputing</a>
+    <a data-q="Wie lautet das WLAN-Passwort bei dotSource?">WLAN-Passwort</a>
+  </div>
+
+  <div id="out"></div>
+</main>
+
+<script>
+const LABELS = {
+  frage_pruefen: "Frage prüfen",
+  lokale_suche: "Interne Wissensdatenbank durchsuchen",
+  lokale_bewertung: "Interne Treffer bewerten",
+  modellwissen: "Eigenes Wissen von Llama",
+  frage_verstehen: "Frage verstehen",
+  oeffentliche_suche: "Öffentliche Quellen durchsuchen",
+  seiten_lesen: "Seiten lesen",
+  passagen_bewerten: "Passende Textstellen auswählen",
+  antwort_generieren: "Antwort formulieren",
+  quellen_pruefen: "Quellen prüfen",
+  fertig: "Ergebnis"
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.querySelectorAll(".examples a").forEach(a =>
+  a.onclick = () => { $("q").value = a.dataset.q; $("f").requestSubmit(); });
+
+function detailsHtml(d) {
+  if (!d) return "";
+  let h = "";
+  if (d.candidates && d.candidates.length) {
+    h += "<table>" + d.candidates.map(c => typeof c === "string"
+      ? `<tr><td>• ${esc(c)}</td></tr>`
+      : c.url
+        ? `<tr><td>• <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a></td><td>${c.provider === "web" ? "Web" : "Wikipedia"}</td></tr>`
+        : `<tr><td>${c.accepted === false ? "✗" : "✓"} ${esc(c.title)}</td><td>Ähnlichkeit ${esc(c.similarity)}</td></tr>`
+    ).join("") + "</table>";
+  }
+  if (d.draft) h += `<div class="think">Llama: ${esc(d.draft)}${d.confidence ? " (Sicherheit: " + esc(d.confidence) + ")" : ""}</div>`;
+  if (d.method) h += `<div>Methode: ${esc(d.method)}</div>`;
+  if (d.pages) h += "<table>" + d.pages.map(p =>
+      `<tr><td>📄 <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td>${esc(p.site || "")}</td></tr>`).join("") + "</table>";
+  if (d.passages) h += "<table>" + d.passages.map(p =>
+      `<tr><td>[${esc(p.source_id)}] ${esc(p.title)}</td><td>${esc(p.similarity)}</td><td>${esc(p.preview)}</td></tr>`).join("") + "</table>";
+  if (d.errors && d.errors.length) h += `<div>Nicht lesbar: ${d.errors.map(e => esc(e.url || e.provider || "") + " (" + esc(e.error) + ")").join(", ")}</div>`;
+  if (d.threshold != null) h += `<div>Schwellenwert: ${esc(d.threshold)} · beste Ähnlichkeit: ${esc(d.best_similarity)}</div>`;
+  if (d.decisions) h += "<table>" + d.decisions.map(x =>
+      `<tr><td>${x.used ? "✓ verwendet" : "✗ verworfen"}</td><td>[${esc(x.source_id)}] ${esc(x.title)}</td><td>${esc(x.reason)}</td></tr>`).join("") + "</table>";
+  if (d.cited_ids) h += `<div>Zitiert: ${esc(d.cited_ids.join(", ") || "keine")}${d.invalid_ids && d.invalid_ids.length ? " · ungültig: " + esc(d.invalid_ids.join(", ")) : ""}</div>`;
+  if (d.model_stats && d.model_stats.model) h += `<div>Modell: ${esc(d.model_stats.model)}${d.model_stats.tokens_per_second ? " · " + esc(d.model_stats.tokens_per_second) + " Token/s" : ""}</div>`;
+  if (d.model_thinking) h += `<div class="think">${esc(d.model_thinking)}</div>`;
+  if (d.error) h += `<div>Fehler: ${esc(d.error)}</div>`;
+  return h ? `<div class="det">${h}</div>` : "";
+}
+
+function renderSteps(list, steps) {
+  // "running"-Eintrag wird durch das Ergebnis desselben Schritts ersetzt
+  const shown = [];
+  for (const s of steps) {
+    const last = shown[shown.length - 1];
+    if (last && last.step === s.step && last.status === "running") shown[shown.length - 1] = s;
+    else shown.push(s);
+  }
+  list.innerHTML = shown.map(s => `
+    <li class="s-${esc(s.status)}"><span class="dot"></span>
+      <div><b>${esc(LABELS[s.step] || s.step)}</b> – ${esc(s.message)}${detailsHtml(s.details)}</div>
+      <span class="time">${(s.elapsed_ms / 1000).toFixed(2)} s</span></li>`).join("");
+}
+
+function renderAnswer(r) {
+  const byNr = Object.fromEntries((r.sources || []).map(s => [String(s.number), s]));
+  const text = esc(r.answer).replace(/\[(\d+)\]/g, (m, n) =>
+    byNr[n] ? `<sup><a href="${esc(byNr[n].url)}" target="_blank" rel="noopener" title="${esc(byNr[n].citation || byNr[n].title)}">[${n}]</a></sup>` : m);
+  const origin = r.knowledge_origin;
+  const badge = origin === "local_database" ? '<span class="badge b-local">Quelle: interne Wissensdatenbank</span>'
+              : origin === "wikipedia_live" ? '<span class="badge b-wiki">Quelle: Wikipedia (live)</span>'
+              : origin === "llama_model" ? '<span class="badge b-llama">Aus dem Wissen von Llama – nicht mit Quellen überprüft</span>'
+              : origin === "public_web" ? '<span class="badge b-wiki">Quelle: öffentliche Quellen (Web)</span>'
+              : '<span class="badge b-none">Keine belegbare Quelle</span>';
+  const src = (r.sources || []).map(s =>
+    `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.citation || s.title)}</a>
+     <div class="muted">${esc(s.url)}${s.license ? ' · <a href="' + esc(s.license) + '" target="_blank" rel="noopener">Lizenz</a>' : ""}</div></li>`).join("");
+  const note = r.verification_note ? `<div class="muted" style="margin-top:10px;font-size:13px">⚠ ${esc(r.verification_note)}</div>` : "";
+  const checked = r.verification ? `<div class="muted" style="margin-top:10px;font-size:13px">✓ Llama-Antwort ${esc(r.verification)}</div>` : "";
+  return `${badge}<div class="answer">${text}</div>${note}${checked}${src ? `<div style="margin-top:14px;font-weight:600;font-size:14px">Quellen</div><ol class="sources">${src}</ol>` : ""}`;
+}
+
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const question = $("q").value.trim();
+  if (!question) return;
+  $("btn").disabled = true;
+
+  const block = document.createElement("div");
+  block.innerHTML = `
+    <div class="card"><b>Frage:</b> ${esc(question)}</div>
+    <div class="card"><details open><summary>Denkprozess <span class="path">läuft …</span></summary><ol class="steps"></ol></details></div>
+    <div class="card answer-card muted">Antwort wird erstellt …</div>`;
+  $("out").prepend(block);
+  const list = block.querySelector("ol.steps");
+  const path = block.querySelector(".path");
+  const answerCard = block.querySelector(".answer-card");
+  const steps = [];
+
+  try {
+    const res = await fetch("/api/rag/chat/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: question })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buffer.indexOf("\n\n")) >= 0) {
+        const raw = buffer.slice(0, idx); buffer = buffer.slice(idx + 2);
+        const ev = (raw.match(/^event: (.*)$/m) || [])[1];
+        const data = JSON.parse((raw.match(/^data: (.*)$/m) || [])[1] || "null");
+        if (ev === "step") { steps.push(data); renderSteps(list, steps); }
+        if (ev === "result") {
+          const sum = data.thinking_summary || {};
+          path.textContent = (sum.search_order || []).join(" → ") +
+            (sum.answer_based_on ? "  ·  Antwort aus: " + sum.answer_based_on : "");
+          answerCard.classList.remove("muted");
+          answerCard.innerHTML = renderAnswer(data);
+          block.querySelector("details").open = false;
+        }
+      }
+    }
+  } catch (err) {
+    answerCard.textContent = "Fehler: " + err.message;
+  } finally {
+    $("btn").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
