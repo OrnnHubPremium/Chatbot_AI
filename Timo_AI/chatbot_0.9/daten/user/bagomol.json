@@ -1,0 +1,25 @@
+{
+  "username": "Bagomol",
+  "exp": 910,
+  "money": 100,
+  "inventory": {
+    "backgrounds": {
+      "unlocked": [
+        "Basic Light"
+      ],
+      "active": "Basic Light"
+    },
+    "other": [],
+    "skins": {
+      "unlocked": [
+        "hoodie",
+        "taktisch"
+      ],
+      "active": "hoodie"
+    }
+  },
+  "stats": {
+    "chats": 0,
+    "lastQuestionRewardDate": "2026-12-17"
+  }
+}

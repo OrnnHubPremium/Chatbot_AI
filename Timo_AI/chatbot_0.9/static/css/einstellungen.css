@@ -1,0 +1,51 @@
+/* =============================================================
+   Einstellungen-Fenster (öffnet sich unter dem Kopf, wie das Profil)
+   Die Schalter und Auswahlfelder behalten das Aussehen des gewählten Designs.
+   ============================================================= */
+
+.einst-fenster {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  right: 16px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  padding: 16px 18px 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r, 12px) * 1.4);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+  font-size: var(--fs, 0.875rem);
+  animation: profil-auf 0.18s ease-out;
+}
+
+.einst-titel { margin: 0 0 4px; font: 600 1.35em/1.2 var(--serif); }
+
+.einst-gruppe { padding: 12px 0; border-top: 1px solid var(--line); }
+.einst-titel + .einst-gruppe { border-top: 0; }
+.einst-gruppe h3 {
+  margin: 0 0 6px;
+  font: 600 0.8em/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.einst-zeile { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 7px 0; }
+.einst-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.einst-name { font-weight: 600; }
+.einst-hinweis { font-size: 0.88em; line-height: 1.3; color: var(--muted); }
+
+.einst-steuer { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; flex: none; max-width: 55%; }
+.einst-steuer select { max-width: 100%; }
+
+/* "Farbe" gibt es nur im Standard-Design: sonst die ganze Zeile ausblenden */
+html:not([data-theme="standard"]) .einst-farbe { display: none; }
+
+@media (max-width: 560px) {
+  .einst-fenster { right: 8px; }
+  .einst-zeile { flex-wrap: wrap; }
+  .einst-steuer { max-width: 100%; justify-content: flex-start; }
+}

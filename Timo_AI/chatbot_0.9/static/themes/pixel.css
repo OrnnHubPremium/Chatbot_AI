@@ -1,0 +1,187 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+/* =============================================================
+   Design: Pixel-Art (8-Bit-Palette, harte Pixelränder)
+   ============================================================= */
+
+html[data-theme="pixel"] {
+  --bg: #1d2b53;
+  --surface: #fff1e8;
+  --ink: #1d2b53;
+  --muted: #5f574f;
+  --line: #1d2b53;
+  --accent: #ff004d;
+  --accent-ink: #fff1e8;
+  --accent-soft: #ffccaa;
+  --danger: #ff004d;
+  --sans: "Press Start 2P", ui-monospace, monospace;
+  --serif: "Press Start 2P", ui-monospace, monospace;
+}
+
+html[data-theme="pixel"] body {
+  font-size: 0.72rem;
+  line-height: 1.8;
+  background: conic-gradient(#1d2b53 25%, #243462 0 50%, #1d2b53 0 75%, #243462 0) 0 0 / 16px 16px;
+}
+
+html[data-theme="pixel"] .app {
+  width: calc(100% - 48px);
+  height: calc(100dvh - 48px);
+  margin: 24px auto;
+  background: #fff1e8;
+  border: 0;
+  box-shadow:
+    0 -6px 0 #ffa300, 0 6px 0 #ffa300, -6px 0 0 #ffa300, 6px 0 0 #ffa300,
+    12px 12px 0 #0c1330;
+}
+
+html[data-theme="pixel"] header { border-bottom: 4px solid #1d2b53; }
+html[data-theme="pixel"] header h1 { font: 400 1rem/1.4 var(--serif); letter-spacing: 0; text-shadow: 2px 2px 0 #ffa300; }
+html[data-theme="pixel"] header p { margin-top: 6px; font-size: 0.5rem; line-height: 1.8; }
+
+html[data-theme="pixel"] #chat { gap: 28px; padding: 28px 24px; }
+
+html[data-theme="pixel"] .user .msg,
+html[data-theme="pixel"] .bot .msg {
+  margin: 4px;
+  padding: 12px 14px;
+  color: #1d2b53;
+  border-radius: 0;
+  box-shadow:
+    0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53,
+    8px 8px 0 0 rgba(29, 43, 83, 0.35);
+}
+
+html[data-theme="pixel"] .user .msg { max-width: 80%; background: #29adff; }
+
+html[data-theme="pixel"] .bot .msg {
+  max-width: 88%;
+  font: 400 0.72rem/1.9 var(--serif);
+  background: #ffffff;
+}
+
+html[data-theme="pixel"] .bot .msg.fehler { font: 400 0.62rem/1.9 var(--sans); color: #ff004d; }
+
+html[data-theme="pixel"] .avatar {
+  width: 32px;
+  height: 32px;
+  margin: 6px 4px 0;
+  color: #1d2b53;
+  font: 400 0.75rem/1 var(--serif);
+  background: #ffec27;
+  border-radius: 0;
+  box-shadow: 0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53;
+}
+
+html[data-theme="pixel"] .tippt i {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: #1d2b53;
+  animation: puls-pixel 0.9s steps(2, end) infinite;
+}
+
+@keyframes puls-pixel {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+html[data-theme="pixel"] #leer h2 { font: 400 0.95rem/1.6 var(--serif); letter-spacing: 0; text-shadow: 2px 2px 0 #ffa300; }
+html[data-theme="pixel"] #leer p { font-size: 0.6rem; line-height: 1.9; }
+
+html[data-theme="pixel"] .vorschlaege { gap: 14px; }
+
+html[data-theme="pixel"] .vorschlaege button,
+html[data-theme="pixel"] :is(#neu, .pille),
+html[data-theme="pixel"] #senden {
+  margin: 4px;
+  color: #1d2b53;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53;
+  transition: none;
+}
+
+html[data-theme="pixel"] .vorschlaege button { padding: 12px 14px; font: 400 0.6rem/1.7 var(--sans); background: #fff; }
+html[data-theme="pixel"] :is(#neu, .pille) { padding: 8px 10px; font: 400 0.5rem/1.4 var(--sans); background: #ffec27; }
+html[data-theme="pixel"] .vorschlaege button:hover,
+html[data-theme="pixel"] :is(#neu, .pille):hover { background: #ffa300; border-color: transparent; }
+
+html[data-theme="pixel"] #senden { width: 36px; height: 36px; background: #00e436; }
+html[data-theme="pixel"] #senden:hover:not(:disabled) { background: #ffec27; }
+html[data-theme="pixel"] #senden:active:not(:disabled) { transform: translate(2px, 2px); }
+html[data-theme="pixel"] #senden:disabled { opacity: 1; background: #c2c3c7; }
+
+html[data-theme="pixel"] footer { padding-top: 18px; border-top: 4px solid #1d2b53; }
+
+html[data-theme="pixel"] #eingabe {
+  margin: 4px;
+  padding: 6px 6px 6px 12px;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53;
+}
+
+html[data-theme="pixel"] #eingabe:focus-within {
+  border: 0;
+  box-shadow: 0 -4px 0 #ff004d, 0 4px 0 #ff004d, -4px 0 0 #ff004d, 4px 0 0 #ff004d;
+}
+
+html[data-theme="pixel"] #frage { padding: 8px 0; font: 400 0.7rem/1.8 var(--sans); min-height: 36px; }
+html[data-theme="pixel"] footer small { margin-top: 16px; font-size: 0.5rem; line-height: 1.8; }
+
+/* Design-Dropdown */
+html[data-theme="pixel"] :is(#design, #bild, #farbe, #spiel) {
+  margin: 4px;
+  padding: 8px 10px;
+  font: 400 0.5rem/1.4 var(--sans);
+  color: #1d2b53;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53;
+}
+
+/* Spiel-Modus */
+html[data-theme="pixel"] :is(#spielmodus, #wikimodus) {
+  margin: 4px;
+  padding: 8px 10px;
+  font: 400 0.5rem/1.4 var(--sans);
+  color: #1d2b53;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53;
+  transition: none;
+}
+html[data-theme="pixel"] :is(#spielmodus, #wikimodus)::before { border-radius: 0; background: #1d2b53; }
+html[data-theme="pixel"] :is(#spielmodus, #wikimodus)[aria-pressed="true"] { background: #00e436; }
+html[data-theme="pixel"] :is(#spielmodus, #wikimodus)[aria-pressed="true"]::before { background: #1d2b53; }
+
+html[data-theme="pixel"] .spielkarte {
+  margin: 4px;
+  padding: 14px;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -4px 0 #1d2b53, 0 4px 0 #1d2b53, -4px 0 0 #1d2b53, 4px 0 0 #1d2b53;
+}
+html[data-theme="pixel"] .spiel-kopf { font-size: 0.62rem; line-height: 1.6; }
+html[data-theme="pixel"] .spiel-punkte { color: #ff004d; }
+html[data-theme="pixel"] .spiel-hinweis,
+html[data-theme="pixel"] .spiel-status { font-size: 0.5rem; line-height: 1.9; color: #5f574f; }
+html[data-theme="pixel"] .spiel-status.bereit { color: #008751; }
+html[data-theme="pixel"] .spiel-canvas { border-radius: 0; }
+
+/* Seitenbilder (nur auf breiten Bildschirmen, sonst verdeckt der Chat sie) */
+@media (min-width: 901px) {
+  html[data-theme="pixel"] body::after {
+    display: block;
+    background-image: url("../art/pixel-links.png"), url("../art/pixel-rechts.png");
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-theme="pixel"] .app { width: calc(100% - 28px); margin: 14px auto; height: calc(100dvh - 28px); }
+}

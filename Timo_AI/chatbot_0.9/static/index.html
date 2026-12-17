@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki-Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Schriften, die jedes Design braucht. Design-eigene Schriften laden die Theme-Dateien selbst. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+  <!-- Gemeinsame Struktur (für alle Designs gleich) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/spielmodus.css">
+  <link rel="stylesheet" href="css/bilder.css">
+  <link rel="stylesheet" href="css/seitenleiste.css">
+  <link rel="stylesheet" href="css/profil.css">
+  <link rel="stylesheet" href="css/quizblock.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/einstellungen.css">
+  <link rel="stylesheet" href="css/bausteine-designs.css">
+
+  <script>
+    /* Gespeicherte Auswahl sofort setzen, damit nichts flackert.
+       Konvention: Design "xyz" = Datei themes/xyz.css */
+    (function () {
+      var d = document.documentElement;
+      function lies(k, std) {
+        var v = std;
+        try { v = localStorage.getItem(k) || std; } catch (e) {}
+        return /^[a-z0-9-]+$/.test(v) ? v : std;
+      }
+      var id = lies("theme", "standard");
+      d.dataset.theme = id;
+      var farbe = lies("farbe", "blau");
+      if (farbe !== "blau") d.dataset.farbe = farbe;
+      var bild = lies("bild", "auto");
+      if (bild !== "auto") d.dataset.bild = bild;
+      d.dataset.wiki = lies("wikimodus", "an") === "aus" ? "aus" : "an";
+      document.write('<link id="theme-css" rel="stylesheet" href="themes/' + id + '.css">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="themes/standard.css"></noscript>
+</head>
+<body>
+  <!-- Seitenleiste: Chats und Ordner (Aufbau in js/seitenleiste.js) -->
+  <aside id="seitenleiste" class="seitenleiste" aria-label="Chats" aria-hidden="true">
+    <button id="neuer-chat" class="pille" type="button">＋ Neuer Chat</button>
+
+    <div class="seitenleiste-scroll">
+      <section class="sl-bereich" aria-labelledby="ordner-titel">
+        <div class="sl-kopf">
+          <h2 id="ordner-titel" class="sl-titel">Ordner</h2>
+          <button id="neuer-ordner" class="sl-plus" type="button" title="Neuer Ordner"
+                  aria-label="Neuen Ordner erstellen" aria-expanded="false" aria-controls="ordner-formular">＋</button>
+        </div>
+        <form id="ordner-formular" class="ordner-formular" hidden>
+          <input id="ordner-name" class="sl-eingabe" type="text" maxlength="40"
+                 placeholder="Name des Ordners" aria-label="Name des neuen Ordners" autocomplete="off">
+          <button class="pille" type="submit">Erstellen</button>
+        </form>
+        <div id="ordner-liste" class="ordner-liste"></div>
+      </section>
+
+      <!-- Chats ohne Ordner (hierher ziehen = aus dem Ordner nehmen) -->
+      <section id="chats-bereich" class="sl-bereich" aria-labelledby="chats-titel">
+        <h2 id="chats-titel" class="sl-titel">Chats</h2>
+        <nav id="chat-liste" class="chat-liste" aria-label="Chats ohne Ordner"></nav>
+      </section>
+    </div>
+  </aside>
+
+  <div class="app">
+    <header>
+      <div class="kopf-links">
+        <button id="seitenleiste-knopf" class="pille" type="button" aria-label="Chatliste öffnen"
+                aria-expanded="false" aria-controls="seitenleiste" title="Chats und Ordner">☰</button>
+        <div>
+          <h1>Wiki-Bot</h1>
+          <p id="untertitel">Antworten aus der deutschen Wikipedia</p>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button id="neu" type="button" hidden>Neuer Chat</button>
+        <button id="einstellungen-knopf" class="pille" type="button" aria-haspopup="dialog"
+                aria-expanded="false" aria-controls="einstellungen-fenster">⚙ Einstellungen</button>
+        <button id="profil-knopf" class="avatar" type="button" aria-label="Profil öffnen"
+                aria-haspopup="dialog" aria-expanded="false">?</button>
+      </div>
+
+      <!-- Einstellungen (alle Schalter und Auswahlfelder; Verhalten in js/einstellungen.js) -->
+      <section id="einstellungen-fenster" class="einst-fenster" role="dialog" aria-label="Einstellungen" hidden>
+        <h2 class="einst-titel">Einstellungen</h2>
+
+        <div class="einst-gruppe">
+          <h3>Antworten</h3>
+          <div class="einst-zeile">
+            <div class="einst-text">
+              <span class="einst-name">Wikipedia</span>
+              <span class="einst-hinweis">Antworten nur aus Wikipedia-Artikeln, mit Quellen</span>
+            </div>
+            <div class="einst-steuer">
+              <button id="wikimodus" type="button" aria-pressed="true" title="Antworten nur anhand von Wikipedia-Artikeln (aus = freie Antworten des Modells)">Wikipedia</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="einst-gruppe">
+          <h3>Spiele</h3>
+          <div class="einst-zeile">
+            <div class="einst-text">
+              <span class="einst-name">Spiel-Modus</span>
+              <span class="einst-hinweis">Nach jeder Frage ein Spiel spielen, um die Antwort freizuschalten</span>
+            </div>
+            <div class="einst-steuer">
+              <button id="spielmodus" type="button" aria-pressed="false" title="Nach jeder Frage ein Spiel spielen, um die Antwort freizuschalten">Spiel-Modus</button>
+              <select id="spiel" aria-label="Spiel wählen" title="Welches Spiel im Spiel-Modus?"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="einst-gruppe">
+          <h3>Aussehen</h3>
+          <!-- Die Optionen werden aus js/themes.js befüllt -->
+          <div class="einst-zeile">
+            <div class="einst-text"><span class="einst-name">Design</span></div>
+            <div class="einst-steuer"><select id="design" aria-label="Design wählen" title="Design wählen"></select></div>
+          </div>
+          <div class="einst-zeile einst-farbe">
+            <div class="einst-text">
+              <span class="einst-name">Farbe</span>
+              <span class="einst-hinweis">Nur im Standard-Design</span>
+            </div>
+            <div class="einst-steuer"><select id="farbe" aria-label="Farbe wählen" title="Farbe (nur Standard-Design)"></select></div>
+          </div>
+          <div class="einst-zeile">
+            <div class="einst-text"><span class="einst-name">Seitenbild</span></div>
+            <div class="einst-steuer"><select id="bild" aria-label="Seitenbild wählen" title="Seitenbild wählen"></select></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profil-Fenster (Aufbau in js/profil.js) -->
+      <section id="profil-fenster" class="profil-fenster" role="dialog" aria-label="Profil" hidden>
+        <div id="profil-start">
+          <h2 class="profil-name"></h2>
+          <p class="profil-rang"></p>
+          <p class="profil-exp"></p>
+          <p class="profil-geld"></p>
+          <div class="profil-balken" aria-hidden="true"><i></i></div>
+          <p class="profil-naechster"></p>
+          <div class="profil-aktionen">
+            <button class="pille" type="button" data-seite="inventar">Inventar</button>
+            <button id="shop-oeffnen" class="pille" type="button" aria-controls="shop" aria-expanded="false">Shop</button>
+          </div>
+        </div>
+
+        <div id="profil-detail" hidden>
+          <div class="profil-detail-kopf">
+            <button id="profil-zurueck" class="pille" type="button" aria-label="Zurück zum Profil">‹</button>
+            <h2 id="profil-detail-titel"></h2>
+          </div>
+          <div id="inventar-inhalt" hidden>
+            <section class="inventar-bereich" id="inventar-skins">
+              <h3>Maskottchen</h3>
+              <div class="inventar-liste skin-raster"></div>
+            </section>
+            <section class="inventar-bereich" id="inventar-hintergruende">
+              <h3>Design</h3>
+              <div class="inventar-liste"></div>
+            </section>
+            <section class="inventar-bereich">
+              <h3>Sonstiges</h3>
+              <p class="inventar-leer">Noch nichts da.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <div id="chat" role="log" aria-live="polite">
+      <section id="leer">
+        <div id="leer-maskottchen" class="leer-maskottchen"></div>
+        <h2 id="leer-titel">Hallo!</h2>
+        <p id="leer-text">Stell eine Frage zu einem Thema, einer Person oder einem Ort.</p>
+        <div class="vorschlaege">
+          <button type="button">Wer war Johann Wolfgang von Goethe?</button>
+          <button type="button">Wie funktioniert Photosynthese?</button>
+          <button type="button">Wie entsteht ein Regenbogen?</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div id="eingabe">
+        <button id="quiz-knopf" class="pille" type="button" disabled
+                title="Aus diesem Chat ein Quiz erstellen lassen">Quiz</button>
+        <button id="quiz-praefix" class="quiz-praefix" type="button" aria-label="Quiz-Modus beenden" hidden>Quiz:</button>
+        <textarea id="frage" rows="1" placeholder="Frag etwas …" aria-label="Deine Frage" autofocus></textarea>
+        <button id="senden" type="button" aria-label="Senden" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+      <small id="fusszeile">Der Bot antwortet nur anhand von Wikipedia-Artikeln und kann sich irren.</small>
+    </footer>
+  </div>
+
+  <!-- Shop: öffnet sich rechts neben dem Chat (Aufbau in js/shop.js) -->
+  <aside id="shop" class="shop" aria-label="Shop" aria-hidden="true">
+    <div class="shop-kopf">
+      <div class="shop-titel">
+        <h2>Shop</h2>
+        <p>Neue Looks fürs Maskottchen</p>
+      </div>
+      <div id="shop-geld" class="shop-geld" title="Dein Guthaben">🪙 <b>0</b></div>
+      <button id="shop-zu" class="shop-zu" type="button" aria-label="Shop schließen">✕</button>
+    </div>
+    <div class="shop-scroll">
+      <h3 class="sl-titel">Maskottchen-Skins</h3>
+      <div id="shop-skins" class="shop-raster"></div>
+    </div>
+    <p id="shop-meldung" class="shop-meldung" role="status" aria-live="polite"></p>
+  </aside>
+
+  <!-- Bestätigungs-Fenster in der Bildschirmmitte (z. B. "Chat löschen?") -->
+  <dialog id="bestaetigung" class="bestaetigung" aria-labelledby="bestaetigung-titel" aria-describedby="bestaetigung-text">
+    <h2 id="bestaetigung-titel"></h2>
+    <p id="bestaetigung-text"></p>
+    <div class="bestaetigung-aktionen">
+      <button id="bestaetigung-abbrechen" class="pille" type="button">Abbrechen</button>
+      <button id="bestaetigung-ok" class="pille gefahr" type="button">Löschen</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+/* =============================================================
+   Seitenleiste (Chats + Ordner), Chat-Menü und Bestätigungs-Fenster.
+   Nur Struktur – Farben und Schriften kommen aus den Variablen
+   des gewählten Designs (--surface, --ink, --line, --accent ...).
+   ============================================================= */
+
+.seitenleiste {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: min(300px, 86vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+  font-size: var(--fs, 0.875rem);
+  /* geschlossen: außerhalb des Bildschirms und nicht per Tab erreichbar */
+  transform: translateX(-104%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.seitenleiste.offen {
+  transform: none;
+  visibility: visible;
+  box-shadow: 10px 0 36px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+#neuer-chat { align-self: stretch; text-align: center; }
+
+.seitenleiste-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+
+.sl-bereich { border-radius: var(--r, 12px); }
+.sl-bereich.ablage,
+.ordner.ablage { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+.sl-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.sl-titel {
+  margin: 0 0 6px;
+  font: 600 0.75em/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sl-kopf .sl-titel { margin: 0; }
+
+.sl-plus,
+.ordner-aktion,
+.chat-menue-knopf {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r, 12px);
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+}
+.sl-plus { width: 26px; height: 26px; font-size: 1.1em; }
+.sl-plus:hover,
+.ordner-aktion:hover,
+.chat-menue-knopf:hover { background: var(--bg); color: var(--ink); border-color: var(--line); }
+
+.sl-leer { margin: 4px 6px; font-size: 0.9em; color: var(--muted); }
+
+.sl-eingabe {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: var(--r, 12px);
+  font: inherit;
+}
+
+/* Ordner ---------------------------------------------------- */
+
+.ordner-formular { display: flex; gap: 6px; margin: 8px 0; }
+.ordner-formular .sl-eingabe { flex: 1; }
+.ordner-formular .pille { padding: 5px 10px; font-size: 0.9em; }
+
+.ordner-liste { display: flex; flex-direction: column; gap: 2px; }
+
+.ordner-kopf { display: flex; align-items: center; gap: 2px; }
+
+.ordner-umschalter {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r, 12px);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.ordner-umschalter:hover { background: var(--bg); }
+
+.ordner-pfeil { flex: none; width: 1em; font-size: 0.8em; color: var(--muted); transition: transform 0.15s; }
+.ordner.offen .ordner-pfeil { transform: rotate(90deg); }
+.ordner-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ordner-zahl {
+  flex: none;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.ordner-aktion { padding: 4px 6px; font-size: 0.85em; opacity: 0; }
+.ordner-kopf:hover .ordner-aktion,
+.ordner-kopf:focus-within .ordner-aktion,
+.ordner-aktion.bestaetigen { opacity: 1; }
+.ordner-aktion.bestaetigen { color: var(--danger); border-color: var(--danger); }
+
+.ordner-umbenennen { flex: 1; }
+
+.ordner-chats { margin-left: 14px; padding-left: 6px; border-left: 1px solid var(--line); }
+
+/* Chats --------------------------------------------------------- */
+
+.chat-liste { display: flex; flex-direction: column; gap: 2px; }
+
+.chat-zeile { position: relative; display: flex; align-items: center; gap: 2px; }
+.chat-zeile.zieht { opacity: 0.45; }
+
+.chat-eintrag {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r, 12px);
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chat-eintrag:hover:not(:disabled) { background: var(--bg); }
+.chat-eintrag.aktiv { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.chat-eintrag:disabled { cursor: default; opacity: 0.55; }
+
+.chat-menue-knopf { flex: none; padding: 5px 8px; font-size: 1.1em; opacity: 0; }
+.chat-zeile:hover .chat-menue-knopf,
+.chat-zeile:focus-within .chat-menue-knopf,
+.chat-menue-knopf[aria-expanded="true"] { opacity: 1; }
+@media (hover: none) { .chat-menue-knopf, .ordner-aktion { opacity: 1; } }
+
+.chat-umbenennen { flex: 1; }
+
+/* Chat-Menü (⋯) --------------------------------------------------- */
+
+.chat-menue {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 5;
+  min-width: 210px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r, 12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+.chat-menue.nach-oben { top: auto; bottom: calc(100% + 2px); }
+
+.menue-punkt {
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--r, 12px) * 0.7);
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.menue-punkt:hover:not(:disabled),
+.menue-punkt:focus-visible { background: var(--accent-soft); outline: none; }
+.menue-punkt:disabled { opacity: 0.4; cursor: default; }
+.menue-punkt.gefahr { color: var(--danger); }
+.menue-punkt.aktuell { font-weight: 600; color: var(--accent); }
+.menue-punkt.hat-untermenue::after { content: "›"; float: right; margin-left: 14px; color: var(--muted); }
+.menue-punkt.menue-zurueck { color: var(--muted); }
+.menue-trenner { height: 1px; margin: 4px 2px; background: var(--line); }
+
+/* Bestätigungs-Fenster ---------------------------------------------- */
+
+.bestaetigung {
+  width: min(380px, calc(100vw - 32px));
+  padding: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r, 12px) * 1.4);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  font-size: var(--fs, 0.875rem);
+}
+.bestaetigung::backdrop { background: rgba(0, 0, 0, 0.55); }
+.bestaetigung h2 { margin: 0 0 8px; font: 600 1.25em/1.2 var(--serif); }
+.bestaetigung p { margin: 0 0 18px; color: var(--muted); line-height: 1.45; }
+.bestaetigung-aktionen { display: flex; justify-content: flex-end; gap: 10px; }
+.pille.gefahr { color: var(--danger); border-color: var(--danger); }
+.pille.gefahr:hover:not(:disabled) { background: var(--danger); color: var(--surface); border-color: var(--danger); }

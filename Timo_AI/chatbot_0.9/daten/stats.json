@@ -1,0 +1,133 @@
+{
+  "questionRewards": {
+    "perQuestionExp": 15,
+    "firstQuestionOfDayBonusExp": 40
+  },
+  "quizRewards": {
+    "einfach": 3,
+    "mittel": 5,
+    "schwer": 8
+  },
+  "ranks": [
+    {
+      "name": "Rookie",
+      "ab": 0
+    },
+    {
+      "name": "Amateur",
+      "ab": 100
+    },
+    {
+      "name": "Lernender",
+      "ab": 200
+    },
+    {
+      "name": "Fortgeschrittener",
+      "ab": 500
+    },
+    {
+      "name": "Erfahrener",
+      "ab": 1000
+    },
+    {
+      "name": "Kenner",
+      "ab": 2000
+    },
+    {
+      "name": "Könner",
+      "ab": 5000
+    },
+    {
+      "name": "Spezialist",
+      "ab": 10000
+    },
+    {
+      "name": "Profi",
+      "ab": 15000
+    },
+    {
+      "name": "Experte",
+      "ab": 25000
+    },
+    {
+      "name": "Veteran",
+      "ab": 50000
+    },
+    {
+      "name": "Elite",
+      "ab": 100000
+    },
+    {
+      "name": "Meister",
+      "ab": 150000
+    },
+    {
+      "name": "Großmeister",
+      "ab": 200000
+    },
+    {
+      "name": "Virtuose",
+      "ab": 500000
+    },
+    {
+      "name": "Champion",
+      "ab": 1000000
+    },
+    {
+      "name": "Ikone",
+      "ab": 2000000
+    },
+    {
+      "name": "Legende",
+      "ab": 5000000
+    },
+    {
+      "name": "Unsterblicher",
+      "ab": 10000000
+    }
+  ],
+  "items": {
+    "background": [
+      {
+        "name": "basic-light",
+        "label": "Basic Light",
+        "cost": 0,
+        "theme": "standard"
+      }
+    ],
+    "exp-animation": [],
+    "skin": [
+      {
+        "id": "hoodie",
+        "name": "Hoodie",
+        "cost": 0,
+        "bild": "art/maskottchen/02_axolotl_hoodie_zunge.png",
+        "sprechen": "art/maskottchen/01_axolotl_hoodie_mund_offen.png"
+      },
+      {
+        "id": "abschluss",
+        "name": "Absolvent",
+        "cost": 150,
+        "bild": "art/maskottchen/03_axolotl_abschluss.png"
+      },
+      {
+        "id": "koch",
+        "name": "Chefkoch",
+        "cost": 200,
+        "bild": "art/maskottchen/05_axolotl_koch.png"
+      },
+      {
+        "id": "minecraft",
+        "name": "Minecraft",
+        "cost": 250,
+        "bild": "art/maskottchen/04_axolotl_minecraft.png"
+      },
+      {
+        "id": "taktisch",
+        "name": "Taktisch",
+        "cost": 300,
+        "bild": "art/maskottchen/06_axolotl_taktisch.png"
+      }
+    ]
+  }
+}

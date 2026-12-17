@@ -1,0 +1,189 @@
+/* =============================================================
+   Quiz-Block im Chat, Quiz-Knopf in der Eingabe, Quellenzeile
+   ============================================================= */
+
+/* Eingabezeile: Quiz-Knopf und "Quiz:"-Marke vor dem Textfeld */
+#eingabe { padding-left: 8px; gap: 8px; }
+#eingabe .pille { flex: none; align-self: center; padding: 5px 12px; font-size: 0.8125rem; }
+#quiz-knopf[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+
+.quiz-praefix {
+  flex: none;
+  align-self: center;
+  padding: 3px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.quiz-praefix:hover { text-decoration: line-through; }
+
+/* Quellenzeile unter einer Wikipedia-Antwort */
+.quellen {
+  display: block;
+  margin-top: 8px;
+  font: 400 0.8125rem/1.4 var(--sans);
+  color: var(--muted);
+  white-space: normal;
+}
+.quellen a { color: var(--accent); text-underline-offset: 2px; }
+
+/* Quiz-Block ------------------------------------------------------ */
+
+.row.quiz { display: block; }
+
+.quiz-block {
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r, 12px);
+  font: 400 0.9375rem/1.45 var(--sans);
+}
+.quiz-block.wartend { border-style: dashed; }
+
+.quiz-kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.quiz-label {
+  flex: none;
+  padding: 1px 10px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+.quiz-titel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.quiz-punkte { flex: none; margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); }
+
+.quiz-inhalt { display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px; }
+.quiz-meta,
+.quiz-hinweis,
+.quiz-laedt { margin: 0; font-size: 0.875rem; color: var(--muted); }
+.quiz-fehler { margin: 0; font-size: 0.875rem; color: var(--danger); }
+.quiz-laedt::after { content: ""; display: inline-block; width: 1.2em; animation: quiz-punkte 1.2s steps(4, end) infinite; }
+@keyframes quiz-punkte { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
+
+.quiz-inhalt > .pille { align-self: flex-start; }
+
+.quiz-frage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r, 12px);
+}
+.quiz-frage-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.quiz-frage-text { margin: 0; font-weight: 600; }
+
+.quiz-exp {
+  flex: none;
+  padding: 1px 9px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.quiz-exp.einfach { color: #1f7a44; border-color: #2e9e5b; }
+.quiz-exp.mittel { color: var(--accent); border-color: var(--accent); }
+.quiz-exp.schwer { color: var(--danger); border-color: var(--danger); }
+.quiz-exp.erhalten { color: #fff; background: #2e9e5b; border-color: #1f7a44; }
+
+.quiz-option {
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r, 12px);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.quiz-option:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option:disabled:not(.richtig):not(.falsch) { opacity: 0.65; }
+.quiz-option.richtig { color: #fff; background: #2e9e5b; border-color: #1f7a44; }
+.quiz-option.falsch { color: #fff; background: #d64545; border-color: #a83232; }
+
+.quiz-erklaerung { margin: 2px 0 0; font-size: 0.875rem; }
+.quiz-erklaerung.richtig { color: #1f7a44; }
+.quiz-erklaerung.falsch { color: var(--danger); }
+
+.quiz-ergebnis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  border-radius: var(--r, 12px);
+}
+
+/* Quiz im Vordergrund ------------------------------------------------ */
+
+/* Der gesamte Bildschirm hinter dem Quiz wird abgedunkelt und unscharf,
+   damit man den Chat nicht mitlesen kann. */
+.quiz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 12, 20, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: quiz-ein 0.22s ease-out;
+}
+@keyframes quiz-ein { from { opacity: 0; } to { opacity: 1; } }
+
+.quiz-fenster {
+  width: min(720px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: calc(var(--r, 12px) * 1.4);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  animation: quiz-hoch 0.25s ease-out;
+}
+@keyframes quiz-hoch { from { transform: translateY(16px) scale(0.98); } to { transform: none; } }
+
+.quiz-fenster .quiz-block { overflow: visible; background: var(--surface); border-color: var(--accent); }
+.quiz-fenster .quiz-frage { background: var(--bg); }
+
+/* Kopf bleibt beim Scrollen oben, damit "Minimieren" immer erreichbar ist */
+.quiz-fenster .quiz-kopf {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--r, 12px) var(--r, 12px) 0 0;
+}
+.quiz-fenster .quiz-inhalt { padding-top: 14px; }
+.quiz-minimieren { flex: none; padding: 4px 12px; font-size: 0.8125rem; }
+
+/* Schmale Leiste im Chat (Quiz minimiert, wird erstellt oder fehlgeschlagen) */
+.quiz-leiste { padding-bottom: 0; }
+.quiz-leiste > .quiz-laedt,
+.quiz-leiste > .quiz-fehler,
+.quiz-leiste > .pille { margin: 0 14px 12px; }
+.quiz-leiste > .pille { align-self: flex-start; }
+.quiz-leiste { display: flex; flex-direction: column; }
+.quiz-leiste .quiz-kopf .pille { flex: none; padding: 4px 12px; font-size: 0.8125rem; }
+.quiz-leiste .quiz-punkte { margin-left: auto; }
+
+@media (max-width: 560px) { .quiz-overlay { padding: 10px; } }

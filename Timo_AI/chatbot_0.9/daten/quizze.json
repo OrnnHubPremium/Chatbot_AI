@@ -1,0 +1,135 @@
+{
+  "e9fecf3ef4b94314a7a9cce60283ae1b": {
+    "erstellt": "2026-12-07",
+    "fragen": [
+      {
+        "richtig": 3,
+        "erklaerung": "Caesar wurde von seinen Feinden getötet.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 3,
+        "erklaerung": "Gemäß der römischen Legende wurde Rom gegründet.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Der Weströmische Reich fiel an Odoacer.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Ihre genaue Geburtstagssaison ist jedoch nicht genau bekannt.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Die Osmanen übernahmen die Stadt Konstantinopel.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      }
+    ],
+    "beantwortet": {
+      "0": 0
+    }
+  },
+  "755f9f91ab5a48b88d81211c751e3127": {
+    "erstellt": "2026-12-10",
+    "fragen": [
+      {
+        "richtig": 2,
+        "erklaerung": "Die Elektronen werden verwendet, um die Lichtenergie in chemische Energie umzuwandeln.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 0,
+        "erklaerung": "Wasser dient als Reduktionsmittel, um das Kohlenstoffdioxid zu reduzieren.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 3,
+        "erklaerung": "Diese Farbstoffe absorbieren die Lichtenergie und ermöglichen die Photosynthese.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 3,
+        "erklaerung": "Die energiereichen organischer Verbindungen dienen den Lebewesen sowohl im Baustoffwechsel als auch im Energiestoffwechsel.",
+        "exp": 8,
+        "anzahlOptionen": 4
+      }
+    ],
+    "beantwortet": {
+      "0": 0
+    }
+  },
+  "f076b7584f104e34b5ca165678ab1f58": {
+    "erstellt": "2026-12-10",
+    "fragen": [
+      {
+        "richtig": 1,
+        "erklaerung": "Goethe gilt als einer der bedeutendsten Schöpfer deutschsprachiger Dichtung.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 2,
+        "erklaerung": "Goethe starb am 22. März 1832 in Weimar.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 2,
+        "erklaerung": "Goethe war auch ein bekannter Naturforscher.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      }
+    ],
+    "beantwortet": {
+      "0": 0,
+      "1": 5,
+      "2": 0
+    }
+  },
+  "0799844bf4e045bfae85c3569ceeb8df": {
+    "erstellt": "2026-12-17",
+    "fragen": [
+      {
+        "richtig": 1,
+        "erklaerung": "Die Bundesagentur für Arbeit bietet Unterstützung und Leistungen an.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 3,
+        "erklaerung": "Man kann bei der Bundesagentur für Arbeit Arbeitslosengeld, Grundsicherungsgeld und Unterstützung beantragen.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Die Berufsberatung im Erwerbsleben bietet Unterstützung bei der beruflichen Orientierung.",
+        "exp": 5,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Bei der Bundesagentur für Arbeit müssen die relevanten Vorgaben und Anforderungen beachtet werden.",
+        "exp": 8,
+        "anzahlOptionen": 4
+      }
+    ],
+    "beantwortet": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  }
+}

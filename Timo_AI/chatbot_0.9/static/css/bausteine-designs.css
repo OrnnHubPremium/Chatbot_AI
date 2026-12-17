@@ -1,0 +1,31 @@
+/* =============================================================
+   Anpassung der neuen Bausteine (Seitenleiste, Profil, Quiz) an die Designs.
+   Farben kommen automatisch aus den Variablen jedes Designs. Hier stehen nur
+   Eckenrundung (--r) und Schriftgröße (--fs), weil Pixel-Schriften sehr
+   unterschiedlich groß wirken.
+   Neues Design? Bei Bedarf unten einen Block mit --r und --fs ergänzen.
+   ============================================================= */
+
+:root { --r: 12px; --fs: 0.875rem; }
+
+html[data-theme="minecraft"] { --r: 0px; --fs: 1.25rem; }
+html[data-theme="pixel"] { --r: 0px; --fs: 0.55rem; }
+html[data-theme="doom"] { --r: 2px; --fs: 1.3rem; }
+html[data-theme="lol"] { --r: 2px; --fs: 0.875rem; }
+
+/* Pixel-Schrift braucht mehr Zeilenhöhe */
+html[data-theme="pixel"] :is(.seitenleiste, .profil-fenster, .quiz-block, .bestaetigung, .shop, .einst-fenster) { line-height: 1.8; }
+html[data-theme="pixel"] .quiz-block { font-size: 0.6rem; }
+html[data-theme="minecraft"] .quiz-block { font-size: 1.2rem; line-height: 1.2; }
+html[data-theme="doom"] .quiz-block { font-size: 1.3rem; line-height: 1.15; }
+html[data-theme="doom"] .quellen,
+html[data-theme="minecraft"] .quellen { font-size: 1.05rem; }
+html[data-theme="pixel"] .quellen { font-size: 0.5rem; line-height: 1.7; }
+
+/* Runde Elemente im Design eckig machen, wo das Design keine Rundungen kennt */
+html:is([data-theme="minecraft"], [data-theme="pixel"], [data-theme="doom"], [data-theme="lol"])
+  :is(.ordner-zahl, .shop-geld, .quiz-label, .quiz-exp, .quiz-praefix, .profil-rang, .profil-balken, .profil-balken i) {
+  border-radius: 0;
+}
+html:is([data-theme="minecraft"], [data-theme="pixel"]) .exp-gewinn { border: 3px solid var(--line); }
+html[data-theme="pixel"] .exp-gewinn strong { font-size: 0.9rem; }
