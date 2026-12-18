@@ -131,5 +131,40 @@
       "2": 0,
       "3": 0
     }
+  },
+  "41cdad8048844e7eb1eac84a2724de69": {
+    "erstellt": "2026-12-18",
+    "fragen": [
+      {
+        "richtig": 2,
+        "erklaerung": "Goethe wurde 1749 in Frankfurt am Main geboren.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 3,
+        "erklaerung": "Goethe starb 1832 in Weimar.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 1,
+        "erklaerung": "Goethe lebte in seinen letzten Lebensjahren in Weimar.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      },
+      {
+        "richtig": 0,
+        "erklaerung": "Goethes Muttersprache war Deutsch.",
+        "exp": 3,
+        "anzahlOptionen": 4
+      }
+    ],
+    "beantwortet": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
   }
 }

@@ -1,7 +1,7 @@
 /* Shop: öffnet sich rechts neben dem Chat. Hier werden Maskottchen-Skins gekauft;
    ausgewählt werden sie danach im Inventar (Profil). Kaufen prüft der Server. */
 
-import { kaufeSkin } from "./api.js";
+import { kaufeSkin, gibGeld } from "./api.js";
 import { bestaetige } from "./dialog.js";
 import { profilDaten, uebernehmeProfil, setzeProfilFenster } from "./profil.js";
 
@@ -11,6 +11,8 @@ const zuKnopf = document.getElementById("shop-zu");
 const geldEl = document.getElementById("shop-geld");
 const raster = document.getElementById("shop-skins");
 const meldung = document.getElementById("shop-meldung");
+const geldKnopf = document.getElementById("shop-geld-geben");
+const GELD_BETRAG = 100;   // so viele Münzen gibt der Knopf pro Klick
 
 const istOffen = () => leiste.classList.contains("offen");
 let zuletztGekauft = null;
@@ -107,6 +109,18 @@ export function initShop() {
     setzeShop(!istOffen());
   });
   zuKnopf.addEventListener("click", () => { setzeShop(false); oeffnenKnopf.focus(); });
+
+  // Münzen gutschreiben lassen
+  geldKnopf.textContent = `＋${GELD_BETRAG} 🪙`;
+  geldKnopf.title = `${GELD_BETRAG} Münzen gutschreiben`;
+  geldKnopf.addEventListener("click", async () => {
+    try {
+      uebernehmeProfil(await gibGeld(GELD_BETRAG));
+      zeigeMeldung(`${GELD_BETRAG} Münzen gutgeschrieben.`);
+    } catch (fehler) {
+      zeigeMeldung(fehler.message, true);
+    }
+  });
 
   // Klick daneben oder Escape schließt den Shop
   document.addEventListener("click", e => {

@@ -129,6 +129,8 @@ html[data-mask="lauf"] #chat { padding-bottom: calc(var(--mask) * 0.8 + 24px); }
 }
 .shop-geld b { font-weight: 700; color: var(--accent); }
 
+.shop-geld-geben { flex: none; padding: 4px 11px; font-size: 0.9em; }
+
 .shop-zu {
   flex: none;
   width: 32px;

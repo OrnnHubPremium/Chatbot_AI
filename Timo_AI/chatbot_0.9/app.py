@@ -211,6 +211,23 @@ def shop_kaufen():
         return jsonify(profile)
 
 
+@app.route("/api/geld/geben", methods=["POST"])
+def geld_geben():
+    """Schreibt dir Muenzen gut (Test-/Spass-Knopf im Shop). Pro Aufruf 1 bis 10000."""
+    daten = request.get_json(silent=True) or {}
+    try:
+        betrag = int(daten.get("betrag", 100))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Ungültiger Betrag."}), 400
+    betrag = max(1, min(betrag, 10000))
+    with PROFILE_LOCK:
+        profile = lade_json(PROFILE_FILE)
+        stelle_skins_sicher(profile)
+        profile["money"] = max(0, int(profile.get("money", 0))) + betrag
+        speichere_json(PROFILE_FILE, profile)
+        return jsonify(profile)
+
+
 @app.route("/api/inventar/skin", methods=["POST"])
 def inventar_skin():
     daten = request.get_json(silent=True) or {}

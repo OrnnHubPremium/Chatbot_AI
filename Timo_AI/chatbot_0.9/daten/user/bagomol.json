@@ -1,6 +1,6 @@
 {
   "username": "Bagomol",
-  "exp": 910,
+  "exp": 1028,
   "money": 100,
   "inventory": {
     "backgrounds": {
@@ -13,13 +13,16 @@
     "skins": {
       "unlocked": [
         "hoodie",
-        "taktisch"
+        "taktisch",
+        "koch",
+        "minecraft",
+        "abschluss"
       ],
-      "active": "hoodie"
+      "active": "abschluss"
     }
   },
   "stats": {
     "chats": 0,
-    "lastQuestionRewardDate": "2026-12-17"
+    "lastQuestionRewardDate": "2026-12-18"
   }
 }

@@ -89,3 +89,9 @@ function postProfil(url, id) {
 }
 export const kaufeSkin = id => postProfil("/api/shop/kaufen", id);
 export const waehleSkin = id => postProfil("/api/inventar/skin", id);
+
+export const gibGeld = betrag => fetch("/api/geld/geben", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ betrag })
+}).then(r => jsonOderFehler(r, "Das Geld konnte nicht gutgeschrieben werden"));
